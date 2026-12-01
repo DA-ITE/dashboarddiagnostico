@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#FF0E49" name="theme-color"/>
+<title>SISE | Diagnóstico y seguimiento de Retención · Demo V50</title>
+<style>
+:root{--red:#FF0E49;--redDark:#cf0a3c;--ink:#252525;--muted:#747474;--line:#ddd;--bg:#D9DDE2;--soft:#f7f7f7;--white:#fff;--r:13px;--other:#d4d7db;--mid:#858b97;--deep:#4d5563}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:13px Inter,'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff0e4966;outline-offset:2px}
+.shell{max-width:1540px;margin:auto;padding-left:clamp(28px,4.5vw,76px);padding-right:clamp(28px,4.5vw,76px)}
+.sticky{position:sticky;top:0;z-index:30;background:white;box-shadow:0 4px 18px #0000000f}
+.masthead{padding-top:16px;padding-bottom:12px;display:flex;justify-content:space-between;gap:26px;align-items:center}
+.brandline{font-size:10px;font-weight:850;letter-spacing:2px;color:var(--red);margin-bottom:8px}h1{font-size:clamp(21px,1.65vw,27px);letter-spacing:-.65px;margin:0;font-weight:790;line-height:1.2}
+.meta{min-width:225px;text-align:right;display:grid;gap:5px;color:#777;font-size:11px}.meta b{color:#333}.demo-pill{display:inline-block;background:#fff3f6;border:1px solid #f5cad5;padding:5px 9px;border-radius:99px;color:#b80e40;font-size:10px;font-weight:800}
+.tabs{display:flex;gap:28px;border-top:1px solid #eee;padding-top:1px}.tab{border:0;background:transparent;color:#777;padding:13px 0 11px;position:relative;font-size:12px;font-weight:780}.tab.active{color:#222}.tab.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--red)}.tab .tiny{font-size:10px;color:#999;font-weight:600;margin-left:4px}
+.filter-ribbon{border-top:1px solid #e5e5e5;border-bottom:1px solid #ddd;background:#fafafa}.filter-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:11px;padding-bottom:12px;align-items:end}.field{min-width:0}.field label{display:block;color:#616161;font-weight:750;font-size:10px;margin:0 0 5px}.field input,.field select{width:100%;min-width:0;height:35px;padding:0 10px;border:1px solid #ddd;background:white;border-radius:7px;color:#333;font-size:11px;outline:0}.field input::placeholder{color:#aaa}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff0e4915}.button-red{background:var(--red);color:white;border:1px solid var(--red);border-radius:7px;font-size:11px;font-weight:780;padding:9px 13px;white-space:nowrap}.button-red:hover{background:var(--redDark);border-color:var(--redDark)}.button-outline{background:white;color:#474747;border:1px solid #d6d6d6;border-radius:7px;font-size:11px;font-weight:750;padding:8px 12px}.button-outline:hover{border-color:#aaa;background:#fafafa}.filter-row .button-red{height:35px;width:100%}
+main{padding-top:20px;padding-bottom:43px}.notice{display:flex;gap:9px;align-items:center;background:#fff9f0;border:1px solid #f0ddbc;border-radius:9px;padding:10px 14px;color:#825f28;font-size:11px;margin-bottom:19px;line-height:1.5}.notice b{color:#6e4d20}.section-label{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#868686;font-weight:850;margin:0 0 11px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;min-height:119px;padding:19px 12px 15px;position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0}.kpi:before{content:none}.kpi-label{font-size:12px;font-weight:600;color:#555;line-height:1.35}.kpi-num{font-size:42px;font-weight:660;line-height:1.12;letter-spacing:-1.2px;margin:11px 0 5px;font-variant-numeric:tabular-nums}.kpi-sub{font-size:11px;color:#909090;line-height:1.35}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-bottom:17px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.card-head{padding:16px 19px;border-bottom:1px solid #e4e4e4;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-height:72px}.card-head h2{font-size:15px;letter-spacing:-.25px;margin:0 0 4px}.card-head p{font-size:11px;margin:0;color:#858585;line-height:1.45}.count{color:#bf1244;background:#f6f6f6;padding:6px 10px;border-radius:99px;white-space:nowrap;font-size:10px;font-weight:760}.card-body{padding:18px 20px 19px}.chart-note{font-size:10px;color:#999;margin-top:12px;line-height:1.5}.donut-layout{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:20px;align-items:center}.ring{width:min(100%,190px);aspect-ratio:1;border-radius:50%;position:relative;margin:auto;transition:background .2s}.ring-inner{position:absolute;inset:31px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border-radius:50%;text-align:center}.ring-inner strong{font-size:34px;letter-spacing:-1px}.ring-inner span{font-size:10px;color:#888;max-width:85px;line-height:1.35}.legend{display:grid;gap:7px}.legend-btn{background:white;border:1px solid transparent;display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;padding:7px 6px;border-radius:7px;text-align:left;width:100%;color:#4a4a4a;font-size:11px}.legend-btn:hover,.legend-btn.selected{background:#fff3f6;border-color:#f8d3dd}.legend-dot{height:9px;width:9px;border-radius:3px}.legend-n{font-weight:850;font-size:12px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:14px}.bar-row{width:100%;border:0;background:transparent;text-align:left;padding:0;color:#444}.bar-row:hover .bar-track{background:#f4e4e9}.bar-row.selected .bar-name{color:var(--red);font-weight:850}.bar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:11px}.bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-n{font-weight:800}.bar-track{height:9px;background:#f1f1f1;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:var(--red);transition:width .3s}.bar-fill.soft{background:#7e8691}.bar-fill.med{background:#bdc2c9}.bar-row:focus-visible{outline:2px solid var(--red)}
+.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat-tile{padding:14px;border:1px solid #e5e5e5;border-radius:9px;background:#fafafa}.stat-tile .key{color:#888;font-size:10px;margin-bottom:6px}.stat-tile .value{font-size:23px;letter-spacing:-.4px;font-weight:850}.stat-tile .desc{font-size:10px;color:#999;margin-top:4px}
+.chart-row{padding:14px 20px 18px}.trend-wrap{height:190px}.trend-wrap svg{width:100%;height:100%;display:block}.trend-labels{display:flex;justify-content:space-between;color:#999;font-size:10px;padding:4px 4px 0}
+.table-scroll{max-width:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#c7c7c7 #f5f5f5}table{border-collapse:separate;border-spacing:0;width:100%;font-size:11px}th{background:var(--red);color:white;font-weight:800;padding:12px 13px;text-align:left;white-space:nowrap;border-right:1px solid #e85a79}td{padding:12px 13px;border-bottom:1px solid #e4e4e4;border-right:1px solid #ececec;color:#454545;white-space:nowrap}tbody tr:hover td{background:#fcf7f8}tbody tr:last-child td{border-bottom:none}td:last-child,th:last-child{border-right:0}.center{text-align:center}.num{font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.student{font-weight:760}.under{font-size:10px;color:#939393;font-weight:500;display:block;margin-top:3px}.table-footer{padding:11px 18px;border-top:1px solid #e8e8e8;color:#999;font-size:10px}.empty{padding:27px;text-align:center;color:#999}.chip{font-size:10px;font-weight:750;border-radius:99px;padding:5px 9px;display:inline-block;background:#f3f3f3;color:#676767;white-space:nowrap}.chip.yes{background:#e9f5ed;color:#247143}.chip.wait{background:#fff2e4;color:#a26c20}.chip.no{background:#fcecf0;color:#ac1842}.chip.dim{background:#f2f2f2;color:#777}.link-button{font-weight:760;font-size:11px;border:1px solid #efb3c3;background:#fff7f9;border-radius:7px;padding:8px 10px;color:#b00b3b;white-space:nowrap}.link-button:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.tabpane[hidden]{display:none!important}.two-thirds{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-bottom:17px}.ops-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:17px}.ops-summary .kpi{min-height:103px;padding:16px 10px}.ops-summary .kpi-num{font-size:35px}.ops-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.ops-tools select,.ops-tools input{height:34px;padding:0 9px;border:1px solid #ddd;border-radius:7px;background:#fff;font-size:11px;min-width:150px}.ops-table{min-width:1180px}.ops-table th:first-child,.ops-table td:first-child{position:sticky;left:0;z-index:2;min-width:185px;background:white;box-shadow:1px 0 0 #ddd}.ops-table th:first-child{background:var(--red);z-index:3}.ops-table tr:hover td:first-child{background:#fcf7f8}.ops-table th:nth-child(2),.ops-table td:nth-child(2){text-align:center}.ops-table .ops-action{display:flex;gap:6px}.small-muted{color:#999;font-size:10px}.toolbar-note{font-size:11px;color:#888;line-height:1.6}.footer{color:#999;text-align:center;font-size:11px;margin:22px 0 0}
+/* Modal */
+.overlay{position:fixed;inset:0;background:#16191f91;z-index:90;display:none;justify-content:center;align-items:center;padding:20px}.overlay.open{display:flex}.modal{background:white;border-radius:14px;width:min(700px,96vw);max-height:min(90vh,850px);overflow:auto;box-shadow:0 28px 85px #0004}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:23px 26px 15px;border-bottom:1px solid #e9e9e9}.modal-head h2{font-size:20px;margin:0 0 6px}.modal-head p{margin:0;font-size:11px;color:#888}.close{background:#f5f5f5;border:0;border-radius:8px;color:#444;font-size:20px;width:33px;height:33px}.modal-body{padding:20px 26px}.modal-foot{padding:16px 26px;border-top:1px solid #eee;display:flex;gap:10px;justify-content:flex-end}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.detail-field{background:#fafafa;border:1px solid #efefef;border-radius:8px;padding:12px}.detail-field .lbl{font-size:10px;color:#8b8b8b;margin-bottom:6px}.detail-field .val{font-weight:400;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.wide{grid-column:1/-1}.section-title{color:var(--red);font-weight:840;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 12px}.modal .field input,.modal .field select,.modal textarea{height:39px;font-size:12px}.modal textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px;resize:vertical;min-height:65px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-grid .field label{font-size:11px}.muted-banner{padding:12px 14px;background:#fff8ee;border-radius:8px;border:1px solid #f0dbb5;color:#8c642f;font-size:11px;line-height:1.5;margin-bottom:17px}.mini-timeline{display:grid;gap:9px}.timeline-entry{border-left:3px solid #dfdfe1;padding:7px 10px;background:#fafafa;font-size:11px;line-height:1.6}.timeline-entry strong{color:#464646}.no-data{font-size:11px;color:#969696}
+@media(max-width:1200px){.filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:880px){.columns,.two-thirds{grid-template-columns:1fr}.meta{display:none}.ops-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.shell{padding-left:17px;padding-right:17px}.sticky{position:relative}.masthead{padding-top:14px}.filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,1fr);gap:9px}.kpi-num{font-size:35px}.kpi-label{font-size:10px}.donut-layout{grid-template-columns:1fr}.ring{width:180px}.detail-grid,.form-grid{grid-template-columns:1fr}.stat-strip{grid-template-columns:1fr}.tabs{gap:18px}.tab{font-size:11px}.ops-summary .kpi-num{font-size:29px}}
+@media print{.sticky{position:relative}.notice,.ops-tools,.link-button,.button-red,.button-outline{display:none!important}body{background:#fff}.card,.kpi{break-inside:avoid}}
+
+/* Pantalla de inicio: blanco puro, dos accesos grandes centrados */
+.home-screen[hidden],.app-shell[hidden]{display:none!important}
+body.is-home{background:#fff}
+.home-screen{min-height:100vh;min-height:100svh;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:40px 26px 64px;color:#282828}
+.home-inner{max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(-7px)}
+.home-brand{font-size:11px;color:var(--red);font-weight:850;letter-spacing:2.15px;margin-bottom:16px}
+.home-title{font-size:clamp(25px,2.8vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.85px;margin:0;max-width:730px}
+.home-lead{font-size:13px;color:#858585;margin:14px 0 36px;line-height:1.6}
+.home-options{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:740px}
+.home-option{appearance:none;width:100%;border:1px solid #dedede;border-radius:16px;background:#fff;min-height:210px;padding:31px 24px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 22px #00000006;color:#282828;transition:border-color .18s,box-shadow .18s,transform .18s;text-align:center}
+.home-option:hover{border-color:var(--red);box-shadow:0 16px 38px #df0c4415;transform:translateY(-3px)}
+.home-option:active{transform:translateY(0)}
+.home-option-icon{width:55px;height:55px;border:1px solid #f4c8d3;background:#fff7f9;color:var(--red);border-radius:15px;display:grid;place-items:center}
+.home-option-icon svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.home-option-title{font-size:19px;font-weight:600;letter-spacing:-.35px}
+.home-option-desc{font-size:12px;color:#838383;line-height:1.5;max-width:275px}
+.home-bottom{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#a4a4a4;font-size:10px;letter-spacing:.75px;font-weight:700}
+.back-home{display:inline-flex;gap:7px;align-items:center;margin-bottom:8px;background:transparent;border:0;color:#777;font-weight:750;font-size:11px;padding:2px 0}
+.back-home:hover{color:var(--red)}
+@media(max-width:620px){.home-screen{padding:35px 20px 68px}.home-inner{transform:none}.home-lead{margin-bottom:26px}.home-options{grid-template-columns:1fr;gap:14px}.home-option{min-height:150px;padding:20px 16px;gap:8px}.home-option-icon{height:42px;width:42px;border-radius:11px}.home-option-icon svg{height:22px;width:22px}.home-option-title{font-size:16px}.home-option-desc{font-size:11px}}
+
+/* V4 — minimal, unified header and compact filters */
+.masthead{padding-top:10px;padding-bottom:10px}
+.brandline{margin-bottom:6px}
+.back-home{margin-bottom:6px}
+.filter-ribbon{background:#fff;border-top:1px solid #ececec;border-bottom:1px solid #e6e6e6}
+.filter-row{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(130px,1.12fr) minmax(116px,.78fr);gap:9px;padding-top:8px;padding-bottom:10px;align-items:end}
+.field label{font-size:10px;margin-bottom:4px}
+.field select,.field input{height:34px;padding:0 8px;font-size:11px}
+.filter-clear{display:flex;align-items:flex-end;min-width:0}
+.filter-clear .button-red{width:100%;height:34px;padding:7px 8px;font-size:10.5px}
+main{padding-top:14px}
+@media(max-width:1219px){.filter-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:440px){.filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.field label{font-size:10px}}
+
+/* V6 — ayuda contextual discreta. Visible al pasar el cursor, enfocar o pulsar (móvil). */
+.kpi-heading{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.kpi-heading .section-label{margin:0}
+.kpi-help{position:relative;display:inline-flex;align-items:center;z-index:12}
+.kpi-info-button{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid #bbbbbb;border-radius:50%;background:#fff;color:#858585;font-family:Georgia,serif;font-style:italic;font-size:13px;font-weight:600;line-height:1;padding:0;transition:color .15s,border-color .15s,background .15s}
+.kpi-info-button:hover,.kpi-info-button:focus-visible,.kpi-info-button[aria-expanded="true"]{border-color:#FF0E49;background:#fff6f8;color:#e60041}
+.kpi-info-tooltip{display:none;position:absolute;top:calc(100% + 12px);left:-142px;width:min(390px,calc(100vw - 38px));padding:13px 16px;background:#fff;border:1px solid #dedede;border-radius:11px;box-shadow:0 12px 32px #1212121e;color:#505050;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:0;text-transform:none;text-align:left;z-index:15}
+.kpi-info-tooltip strong{color:#333;font-weight:650}
+.kpi-info-tooltip::before{content:"";position:absolute;top:-6px;left:151px;width:10px;height:10px;transform:rotate(45deg);background:white;border-left:1px solid #dedede;border-top:1px solid #dedede}
+.kpi-help:hover .kpi-info-tooltip,.kpi-help:focus-within .kpi-info-tooltip,.kpi-help.is-open .kpi-info-tooltip{display:block}
+@media(max-width:620px){.kpi-info-tooltip{left:-140px;width:min(330px,calc(100vw - 34px));font-size:11px}.kpi-info-tooltip::before{left:149px}}
+
+/* V8 – gráfico circular centrado, porcentajes externos y leyenda accesible */
+.donut-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(170px,1fr);gap:8px;align-items:center;min-height:320px}
+.donut-visual{width:100%;max-width:340px;aspect-ratio:340/300;position:relative;margin:0 auto;display:grid;place-items:center}
+.donut-svg{width:100%;height:auto;display:block;overflow:visible}
+.donut-center{position:absolute;left:50%;top:48.333%;transform:translate(-50%,-50%);width:106px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:2px}
+.donut-center strong{font-size:34px;font-weight:680;line-height:1.15;letter-spacing:-.8px;color:#252525;font-variant-numeric:tabular-nums}
+.donut-center span{font-size:10.5px;line-height:1.35;color:#898989}
+.donut-segment{cursor:pointer;transition:opacity .18s,filter .18s;stroke:#fff;stroke-width:.35}
+.donut-segment:hover,.donut-segment:focus{filter:brightness(.96);outline:none;stroke:#fff;stroke-width:2}
+.donut-segment.active{stroke:#242424;stroke-width:1.8}
+.donut-callout path{fill:none;stroke:#9499a1;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}
+.donut-callout text{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;fill:#414141;font-variant-numeric:tabular-nums}
+.legend{display:grid;gap:0;align-self:center}
+.legend-btn{grid-template-columns:11px minmax(0,1fr) 24px;gap:8px;min-height:57px;padding:8px 5px;border:0;border-bottom:1px solid #f0f0f0;border-radius:4px;font-size:11px;line-height:1.4}
+.legend-btn:last-child{border-bottom:0}
+.legend-dot{width:10px;height:10px;border-radius:4px}
+.legend-text{color:#515151}
+.legend-n{font-weight:720;font-size:13px;justify-self:end}
+.motive-bars{gap:10px}
+.motive-bars .bar-head{font-size:11px;margin-bottom:6px;align-items:baseline}
+.motive-bars .bar-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;max-width:79%}
+.motive-bars .bar-track{height:7px}
+.motive-bars .bar-n{font-size:11px;font-weight:720;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1320px){.donut-layout{grid-template-columns:minmax(0,1.2fr) minmax(155px,1fr);gap:4px}.legend-btn{font-size:10px;min-height:56px}.donut-callout text{font-size:11.5px}}
+@media(max-width:920px){.donut-layout{grid-template-columns:minmax(0,1.15fr) minmax(165px,1fr);min-height:280px;gap:10px}.donut-visual{max-width:320px}}
+@media(max-width:600px){.donut-layout{grid-template-columns:1fr;gap:0;min-height:0}.donut-visual{max-width:340px}.legend{grid-template-columns:1fr 1fr;column-gap:6px}.legend-btn{font-size:10px;min-height:65px}.motive-bars .bar-name{max-width:72%}}
+
+/* V9 — Más aire en los valores de leyenda y barras más gruesas y contenidas */
+.legend{padding-right:24px;padding-left:5px}
+.legend-btn{grid-template-columns:11px minmax(0,1fr) 30px;padding-right:12px;padding-left:7px;column-gap:10px}
+.legend-n{min-width:30px;text-align:right;justify-self:end}
+.motive-bars{width:calc(100% - 116px);max-width:620px;margin:5px auto 3px;gap:12px}
+.motive-bars .bar-track{height:14px;border-radius:99px}
+.motive-bars .bar-fill{border-radius:99px}
+.motive-bars .bar-head{margin-bottom:7px}
+@media(max-width:1050px){
+ .legend{padding-right:10px}
+ .legend-btn{padding-right:8px}
+ .motive-bars{width:calc(100% - 28px)}
+}
+@media(max-width:600px){
+ .legend{padding:0}
+ .legend-btn{padding:8px 6px}
+ .motive-bars{width:calc(100% - 18px);max-width:none}
+ .motive-bars .bar-track{height:12px}
+}
+
+/* V10 – Tarjetas gráficas equilibradas: compactar motivos para evitar espacio sobrante en el donut */
+.motive-bars{
+  gap:5px;
+  margin-top:1px;
+  margin-bottom:1px;
+}
+.motive-bars .bar-head{margin-bottom:4px;line-height:1.18}
+.motive-bars .bar-name{line-height:1.18}
+.motive-bars .bar-track{height:13px}
+/* Las dos tarjetas comparten una altura natural cercana, sin limitar el contenido */
+@media(max-width:1300px){
+ .motive-bars{gap:4px}
+ .motive-bars .bar-head{margin-bottom:3px}
+ .motive-bars .bar-track{height:12px}
+}
+
+/* V11 — Barras contenidas con el porcentaje a su lado; etiquetas uniformes */
+.chart-pair-card{display:flex;flex-direction:column}
+.chart-pair-card>.card-body{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:13px}
+.chart-pair-card .donut-layout{flex:1}
+.chart-pair-card .legend-btn{font-size:12px;line-height:1.4}
+.chart-pair-card .donut-callout text{font-size:12px;font-weight:700}
+.chart-pair-card .motive-bars{width:min(100%,560px);max-width:560px;margin:4px auto 0;gap:10px}
+.chart-pair-card .motive-bars .bar-head{font-size:12px;margin:0 0 5px;line-height:1.32;display:block}
+.chart-pair-card .motive-bars .bar-name{display:block;max-width:100%;color:#505050;font-size:12px;margin:0 0 5px}
+.chart-pair-card .motive-bars .bar-graphic{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.chart-pair-card .motive-bars .bar-track{height:14px;flex:0 1 420px;min-width:0;max-width:420px;background:#f0f0f0}
+.chart-pair-card .motive-bars .bar-n{flex:none;min-width:42px;text-align:left;color:#383838;font-size:12px;font-weight:700}
+.chart-info-row{position:relative;display:flex;align-items:center;gap:10px;min-height:32px;margin-top:auto;padding-top:10px;border-top:1px solid #f0f0f0}
+.chart-info-trigger{height:22px;width:22px;flex:0 0 22px;border-radius:50%;border:1px solid #cbced3;background:#fff;color:#6a6f77;font-family:Georgia,serif;font-style:italic;font-size:14px;font-weight:650;display:grid;place-items:center;line-height:1;transition:all .18s ease}
+.chart-info-trigger:hover,.chart-info-trigger:focus-visible,.chart-info-row.is-open .chart-info-trigger{border-color:var(--red);color:var(--red);background:#fff4f7}
+.chart-info-detail{position:absolute;left:34px;right:0;top:8px;font-size:11px;line-height:1.45;color:#797979;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease;pointer-events:none}
+.chart-info-row:hover .chart-info-detail,.chart-info-row:focus-within .chart-info-detail,.chart-info-row.is-open .chart-info-detail{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:1320px){.chart-pair-card .legend-btn{font-size:12px}.chart-pair-card .motive-bars{width:min(100%,540px)}.chart-pair-card .motive-bars .bar-track{flex-basis:390px;max-width:390px}}
+@media(max-width:920px){.chart-pair-card .motive-bars{width:min(100%,560px)}.chart-pair-card .motive-bars .bar-track{flex-basis:100%;max-width:none}}
+@media(max-width:600px){.chart-pair-card .legend-btn{font-size:11px}.chart-pair-card .motive-bars{width:100%}.chart-pair-card .motive-bars .bar-track{flex:1 1 auto;max-width:none}.chart-info-row{min-height:40px}.chart-info-detail{font-size:10px;left:30px;top:8px}}
+
+/* V13 — dos tarjetas equilibradas y listado de motivos más compacto, según revisión */
+.chart-pair-card>.card-body{padding:11px 20px 12px}
+.chart-pair-card .donut-layout{min-height:265px;flex:1;align-items:center}
+.chart-pair-card .donut-visual{max-width:300px}
+.chart-pair-card .motive-bars{width:min(100%,560px);max-width:560px;margin:0 auto;gap:6px}
+.chart-pair-card .motive-bars .bar-head{font-size:12px;margin:0 0 4px;line-height:1.18}
+.chart-pair-card .motive-bars .bar-name{font-size:12px;line-height:1.18;margin:0 0 4px;max-width:100%}
+.chart-pair-card .motive-bars .bar-graphic{gap:8px;justify-content:flex-start}
+.chart-pair-card .motive-bars .bar-track{height:12px;flex:0 1 300px;max-width:300px}
+.chart-pair-card .motive-bars .bar-n{font-size:12px;min-width:44px;line-height:1.1}
+.chart-pair-card .legend-btn{font-size:12px;min-height:50px}
+.chart-info-row{min-height:31px;padding-top:8px}
+@media(max-width:1320px){.chart-pair-card .motive-bars{width:min(100%,510px)}.chart-pair-card .motive-bars .bar-track{max-width:365px}}
+@media(max-width:920px){.chart-pair-card .motive-bars{width:min(100%,540px)}.chart-pair-card .motive-bars .bar-track{max-width:none}.chart-pair-card .donut-layout{min-height:255px}}
+@media(max-width:600px){.chart-pair-card .motive-bars{width:100%}.chart-pair-card .motive-bars .bar-track{max-width:none}}
+
+/* V15 — Ajustes exclusivamente para los dos gráficos aprobados.
+   Motivos: categoría completa a la izquierda y barra + porcentaje a la derecha,
+   sin superposición y con el mismo tamaño de etiquetas que el donut. */
+.chart-pair-card .motive-bars{
+  width:calc(100% - 24px);
+  max-width:750px;
+  margin:0 auto;
+  gap:9px;
+}
+.chart-pair-card .motive-bars .bar-row{
+  display:grid;
+  grid-template-columns:minmax(0,53%) minmax(0,47%);
+  gap:0;
+  align-items:center;
+  min-height:29px;
+  width:100%;
+}
+.chart-pair-card .motive-bars .bar-head{
+  display:block;
+  min-width:0;
+  margin:0;
+  padding:0 12px 0 0;
+  font-size:12px;
+  line-height:1.25;
+}
+.chart-pair-card .motive-bars .bar-name{
+  display:block;
+  margin:0;
+  max-width:none;
+  white-space:normal;
+  overflow-wrap:break-word;
+  font-size:12px;
+  line-height:1.25;
+  font-weight:400;
+}
+.chart-pair-card .motive-bars .bar-graphic{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.chart-pair-card .motive-bars .bar-track{
+  flex:1 1 auto;
+  min-width:0;
+  max-width:none;
+  height:14px;
+}
+.chart-pair-card .motive-bars .bar-n{
+  flex:0 0 54px;
+  min-width:54px;
+  font-size:12px;
+  font-weight:700;
+  text-align:left;
+  white-space:nowrap;
+}
+.chart-pair-card .legend-btn,
+.chart-pair-card .legend-text,
+.chart-pair-card .legend-n,
+.chart-pair-card .donut-callout text{font-size:12px}
+@media(max-width:690px){
+  .chart-pair-card .motive-bars{width:100%}
+  .chart-pair-card .motive-bars .bar-row{grid-template-columns:1fr;gap:5px}
+  .chart-pair-card .motive-bars .bar-head{padding-right:0}
+}
+
+/* V16 — Ajuste exclusivo de los dos gráficos, sin cambios al resto del dashboard.
+   Categoría a la izquierda; barra y porcentaje a la derecha. Las etiquetas largas
+   se ajustan al ancho disponible y nunca invaden la gráfica. */
+.chart-pair-card .motive-bars {
+  width: calc(100% - 14px);
+  max-width: 760px;
+  margin: 0 auto;
+  gap: 7px;
+}
+.chart-pair-card .motive-bars .bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 49%) minmax(0, 51%);
+  column-gap: 0;
+  align-items: center;
+  min-height: 31px;
+  width: 100%;
+}
+.chart-pair-card .motive-bars .bar-head {
+  display: block;
+  min-width: 0;
+  padding: 0 12px 0 0;
+  margin: 0;
+}
+.chart-pair-card .motive-bars .bar-name {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #505050;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  font-size: 12px;
+  font-weight: 400;
+}
+.chart-pair-card .motive-bars .bar-graphic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: center;
+  justify-content: initial;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.chart-pair-card .motive-bars .bar-track {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 13px;
+  flex: initial;
+}
+.chart-pair-card .motive-bars .bar-n {
+  min-width: 0;
+  width: auto;
+  flex: initial;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: left;
+}
+.chart-pair-card .legend-btn,
+.chart-pair-card .legend-text,
+.chart-pair-card .legend-n,
+.chart-pair-card .donut-callout text { font-size: 12px; }
+@media (max-width: 1200px) {
+  .chart-pair-card .motive-bars { width: 100%; }
+  .chart-pair-card .motive-bars .bar-row { grid-template-columns: minmax(0, 52%) minmax(0, 48%); }
+}
+@media (max-width: 690px) {
+  .chart-pair-card .motive-bars .bar-row { grid-template-columns: 1fr; row-gap: 4px; }
+  .chart-pair-card .motive-bars .bar-head { padding-right: 0; }
+}
+/* V17 — Restaurar relleno visible de barras generadas con <span> en V16. */
+.chart-pair-card .motive-bars .bar-fill{display:block;height:100%;background:var(--red)}
+
+/* V18: solo uniformidad tipografica de ambos graficos y resalte de motivos. */
+.chart-pair-card .legend-btn,
+.chart-pair-card .legend-text,
+.chart-pair-card .legend-n,
+.chart-pair-card .motive-bars .bar-name,
+.chart-pair-card .motive-bars .bar-n {font-size:12px;}
+/* Compensación del SVG escalado: ~12 px efectivos en pantalla. */
+.chart-pair-card .donut-callout text {font-size:13.6px;font-weight:700;}
+/* V20 — Hover equivalente a la leyenda del gráfico circular.
+   Solo se ajusta el estado interactivo de motivos; no cambia su tipografía ni la estructura. */
+.chart-pair-card .motive-bars .bar-row {
+  border-radius: 6px;
+  box-shadow: none;
+  transition: background-color .18s ease, box-shadow .18s ease;
+  cursor: pointer;
+}
+.chart-pair-card .motive-bars .bar-row:hover,
+.chart-pair-card .motive-bars .bar-row:focus-visible,
+.chart-pair-card .motive-bars .bar-row.selected {
+  background-color: #fff3f6;
+  box-shadow: inset 0 0 0 1px #f8d3dd;
+}
+/* Sin línea roja, negrita adicional ni cambios de color en las barras al pasar el cursor. */
+.chart-pair-card .motive-bars .bar-row:hover .bar-name,
+.chart-pair-card .motive-bars .bar-row:focus-visible .bar-name,
+.chart-pair-card .motive-bars .bar-row.selected .bar-name {
+  color: #505050;
+  font-weight: 400;
+}
+.chart-pair-card .motive-bars .bar-row:hover .bar-n,
+.chart-pair-card .motive-bars .bar-row:focus-visible .bar-n,
+.chart-pair-card .motive-bars .bar-row.selected .bar-n {
+  color: #383838;
+  font-weight: 700;
+}
+.chart-pair-card .motive-bars .bar-row:hover .bar-track,
+.chart-pair-card .motive-bars .bar-row:focus-visible .bar-track,
+.chart-pair-card .motive-bars .bar-row.selected .bar-track {background:#f1f1f1;}
+.chart-pair-card .motive-bars .bar-fill {transition:width .3s ease;}
+@media (prefers-reduced-motion: reduce) {
+  .chart-pair-card .motive-bars .bar-row,
+  .chart-pair-card .motive-bars .bar-fill {transition:none;}
+}
+
+/* V21 — Espaciado interior coherente en el resaltado de ambas leyendas.
+   No se cambia estructura, contenido, filtros ni comportamiento. */
+.chart-pair-card .legend-btn,
+.chart-pair-card .motive-bars .bar-row {
+  border: 0;
+  border-radius: 7px;
+  background-color: transparent;
+  box-shadow: none;
+  padding-left: 12px;
+  padding-right: 12px;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.chart-pair-card .legend-btn { border-bottom: 1px solid #f0f0f0; }
+.chart-pair-card .legend-btn:last-child { border-bottom: 0; }
+.chart-pair-card .legend-btn:hover,
+.chart-pair-card .legend-btn:focus-visible,
+.chart-pair-card .legend-btn.selected,
+.chart-pair-card .motive-bars .bar-row:hover,
+.chart-pair-card .motive-bars .bar-row:focus-visible,
+.chart-pair-card .motive-bars .bar-row.selected {
+  background-color: #fff3f6;
+  box-shadow: inset 0 0 0 1px #f8d3dd;
+}
+@media (prefers-reduced-motion: reduce) {
+ .chart-pair-card .legend-btn,
+ .chart-pair-card .motive-bars .bar-row {transition:none;}
+}
+
+/* V22 — Sólo segundo par de gráficos: necesidades a la derecha y barras plomas.
+   Se reutiliza la misma alineación, tamaños y hover del gráfico de motivos. */
+.needs-pair-card .need-bars{margin:auto;width:calc(100% - 14px);max-width:760px;gap:9px}
+.needs-pair-card .need-bars .bar-fill.soft{display:block;height:100%;background:#858b97}
+.needs-pair-card .need-bars .bar-track{background:#f0f0f0}
+.needs-pair-card .need-bars .bar-name{color:#505050}
+.needs-pair-card .need-bars .bar-row{min-height:37px}
+.needs-pair-card .need-bars .bar-row:hover .bar-track,
+.needs-pair-card .need-bars .bar-row:focus-visible .bar-track,
+.needs-pair-card .need-bars .bar-row.selected .bar-track{background:#eceef0}
+@media(max-width:1200px){.needs-pair-card .need-bars{width:100%}}
+
+/* V23 — SOLO tarjeta Seguimiento y cobertura: indicadores centrados, sin iconos. */
+.coverage-card .card-body{padding:15px 17px 16px}
+.coverage-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:17px}
+.coverage-tile{background:#fff;border:1px solid #e4e4e4;border-radius:10px;text-align:center;min-height:119px;padding:12px 7px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.coverage-tile .coverage-label{font-size:11px;font-weight:600;line-height:1.3;color:#555;min-height:29px;display:flex;align-items:center;justify-content:center}
+.coverage-tile .coverage-value{font-size:29px;font-weight:670;line-height:1.06;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#252525}
+.coverage-tile .coverage-desc{font-size:10px;color:#919191;line-height:1.25}
+.coverage-chart-title{font-size:12px;font-weight:700;line-height:1.3;margin:2px 0 3px;color:#303030}
+.coverage-chart-sub{font-size:10px;color:#858585;line-height:1.35;margin:0 0 10px}
+.coverage-card .trend-wrap{height:175px}
+.coverage-legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 19px;margin-top:13px}
+.coverage-legend .item{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:#626262;line-height:1.3}
+.coverage-legend .swatch{display:inline-block;width:21px;height:3px;border-radius:4px;background:#697181;flex:0 0 21px}
+.coverage-legend .swatch.effective{background:#FF0E49}
+@media(max-width:1320px){.coverage-tiles{gap:6px}.coverage-tile{padding:10px 5px;min-height:117px}.coverage-tile .coverage-label{font-size:10px}.coverage-tile .coverage-value{font-size:26px}.coverage-tile .coverage-desc{font-size:9px}}
+@media(max-width:600px){.coverage-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-tile .coverage-label{font-size:11px}.coverage-tile .coverage-desc{font-size:10px}}
+
+/* V24 — Embudo de contacto (estudiante único); sin cambios fuera de la tarjeta de cobertura. */
+.coverage-funnel{margin-top:16px;padding-top:13px;border-top:1px solid #efefef}
+.coverage-funnel-title{font-size:12px;font-weight:700;color:#303030;margin:0 0 11px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.coverage-funnel-title span{font-size:10px;font-weight:400;color:#858585}
+.coverage-funnel-steps{display:grid;gap:8px}
+.coverage-funnel-step{display:grid;gap:3px}
+.coverage-funnel-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10.5px;color:#535353}
+.coverage-funnel-label strong{color:#373737;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.coverage-funnel-track{width:100%;display:flex;justify-content:center;align-items:center;height:14px}
+.coverage-funnel-fill{height:14px;max-width:100%;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);transition:width .25s ease}
+.coverage-funnel-fill.level-all{background:#d4d7dc}
+.coverage-funnel-fill.level-called{background:#737c8d}
+.coverage-funnel-fill.level-spoke{background:#FF0E49}
+.single-col{grid-template-columns:1fr}
+.funnel-card .coverage-funnel{margin-top:0;padding-top:0;border-top:none}
+.funnel-card .coverage-funnel-title{margin-bottom:12px}
+.coverage-card .coverage-legend{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:7px;padding-left:5px}
+.coverage-card .coverage-legend .item{font-size:11px}
+@media(prefers-reduced-motion:reduce){.coverage-funnel-fill{transition:none}}
+
+/* V26 — único cambio de presentación: dos porcentajes de cobertura en un bloque continuo. */
+.coverage-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff8fa;border:1px solid #f5e9ec;border-radius:12px;margin-bottom:17px;overflow:hidden}
+.coverage-metric{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13px 10px;gap:7px}
+.coverage-metric+.coverage-metric{border-left:1px solid #efdde3}
+.coverage-metric-label{font-size:11px;font-weight:600;color:#555;line-height:1.3}
+.coverage-metric-value{font-size:31px;font-weight:670;line-height:1.05;letter-spacing:-.7px;color:#242424;font-variant-numeric:tabular-nums}
+.coverage-metric-sub{font-size:10px;color:#858585;line-height:1.35}
+@media(max-width:520px){.coverage-metric{min-height:105px;padding:10px 6px}.coverage-metric-label{font-size:10px}.coverage-metric-value{font-size:26px}.coverage-metric-sub{font-size:9px}}
+/* V27: La tarjeta de cobertura muestra solo dos series porcentuales; sin tarjetas duplicadas. */
+.coverage-card .trend-rate-wrap{height:250px;position:relative}
+.coverage-card .coverage-chart-title{font-size:13px;margin-top:5px}
+.coverage-card .coverage-chart-sub{font-size:11px;margin-bottom:13px}
+.coverage-card .coverage-legend{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding-left:0;margin-top:16px}
+.coverage-card .coverage-legend .item{font-size:11px}
+.trend-tip{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;width:205px;max-width:calc(100% - 10px);padding:10px 12px;border:1px solid #e2e3e5;border-radius:10px;background:#fff;box-shadow:0 7px 22px #22222218;font-size:11px;line-height:1.5;color:#525866}
+.trend-tip[hidden]{display:none}
+.trend-tip .trend-tip-date{font-weight:700;color:#292929;margin-bottom:5px}
+.trend-tip .trend-tip-row{display:flex;justify-content:space-between;gap:6px}
+.trend-tip .trend-tip-row strong{font-variant-numeric:tabular-nums;color:#303030}
+.trend-tip .trend-tip-detail{font-size:10px;color:#8a8a8a;margin:1px 0 4px}
+.trend-tip .trend-tip-row.effective strong{color:#e70042}
+.trend-hit-zone{cursor:crosshair;outline:none}
+@media(max-width:600px){.coverage-card .trend-rate-wrap{height:215px}.trend-tip{font-size:10px;width:172px}.coverage-card .coverage-legend .item{font-size:10px}}
+
+/* V28: un título y evolución porcentual de líneas minimalistas (solo cobertura). */
+.coverage-card .card-body{display:flex;flex-direction:column;justify-content:center;padding:22px 20px 20px}
+.coverage-card .trend-rate-wrap{height:250px}
+.coverage-card .trend-labels{padding-left:8.2%;padding-right:13.5%;font-size:10.5px;color:#86909b}
+.coverage-card .coverage-legend{margin-top:20px;gap:10px 24px}
+.coverage-card .coverage-legend .item{font-size:11px;color:#535b67}
+.coverage-card .coverage-legend .swatch{height:2px;width:23px;flex-basis:23px}
+@media(max-width:600px){.coverage-card .card-body{padding:15px 12px 17px}.coverage-card .trend-rate-wrap{height:210px}.coverage-card .coverage-legend{margin-top:14px}}
+/* V30 — Únicamente proporción y centrado del gráfico de líneas de cobertura. */
+@media (min-width:981px){
+ .coverage-card .trend-rate-wrap,
+ .coverage-card .trend-labels{width:85%;margin-left:auto;margin-right:auto}
+ .coverage-card .coverage-legend{margin-top:12px}
+}
+/* V32 — Corrección exclusiva de la proporción del SVG de evolución. */
+@media (min-width:601px){
+ .coverage-card .trend-rate-wrap{height:210px}
+}
+
+/* V32: únicamente nueva composición del embudo y carrusel de indicadores. */
+.story-funnel-card>.card-head{align-items:center}
+.story-funnel-body{display:grid;grid-template-columns:minmax(215px,1.08fr) minmax(300px,1.33fr) minmax(258px,.98fr);gap:27px;align-items:center;padding:24px 28px 27px;min-height:405px}
+.story-steps{display:flex;flex-direction:column;justify-content:space-around;align-self:stretch;gap:15px;padding:5px 0}
+.story-step{display:flex;align-items:center;gap:15px;min-height:94px}
+.story-step-num{display:grid;place-items:center;width:54px;height:54px;border:2px solid #C6CBD4;border-radius:50%;color:#505967;font-size:20px;line-height:1;font-weight:650;flex:none;font-variant-numeric:tabular-nums}
+.story-step:nth-child(2) .story-step-num{border-color:#6E7786}
+.story-step:nth-child(3) .story-step-num{border-color:#FF0E49;color:#C7003B}
+.story-step-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.story-step-text strong{font-size:14px;font-weight:600;color:#303030;line-height:1.3}
+.story-step-text span{font-size:12px;line-height:1.55;color:#898989}
+.story-funnel-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:8px 0}
+.story-stage{height:103px;position:relative;display:grid;place-items:center;transition:width .28s ease;max-width:100%;min-width:105px}
+.story-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.story-outline{fill:none;stroke:var(--stage-color);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.story-arrowline{fill:none;stroke:var(--stage-color);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.stage-all{--stage-color:#C2C7D0}
+.stage-called{--stage-color:#697181}
+.stage-spoke{--stage-color:#FF0E49}
+.story-stage-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 10px 8px;position:relative;color:#242424;line-height:1.15;white-space:nowrap}
+.story-stage-content strong{font-size:32px;letter-spacing:-.9px;font-weight:650;font-variant-numeric:tabular-nums}
+.story-stage-content span{font-size:13px;font-weight:520;color:#666;font-variant-numeric:tabular-nums}
+.stage-spoke .story-stage-content strong{color:#CE003A}
+.story-carousel{border:1px solid #E6E6E6;border-radius:14px;min-height:340px;min-width:0;padding:19px 19px 14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;outline-offset:4px}
+.story-carousel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#888;font-size:10px;letter-spacing:1.1px;font-weight:700}
+.story-carousel-page{color:#B90538;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;font-size:11px}
+.story-carousel-viewport{flex:1;display:flex;align-items:center;padding:16px 0 6px;position:relative;min-height:215px}
+.story-slide{width:100%;animation:storyFade .27s ease both}
+.story-slide[hidden]{display:none!important}
+@keyframes storyFade{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}
+.story-slide-tag{font-size:10px;font-weight:700;color:#C80E42;letter-spacing:1px;margin-bottom:12px}
+.story-slide h3{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.25px;margin:0 0 9px;color:#252525}
+.story-slide-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin:3px 0 9px}
+.story-slide-main strong{font-size:40px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#252525;line-height:1.15}
+.story-slide-main span{font-size:17px;font-weight:650;color:#FF0E49}
+.story-slide-pending strong{color:#9ca3af}
+.story-slide p{font-size:12px;color:#717171;line-height:1.55;margin:0 0 13px}
+.story-slide-note{padding-top:12px;border-top:1px solid #F0F0F0;font-size:11px;line-height:1.55;color:#888}
+.story-slide-note b{color:#C8003D;font-weight:650}
+.story-carousel-footer{display:flex;justify-content:space-between;align-items:center;padding-top:8px;gap:12px}
+.story-carousel-arrow{display:grid;place-items:center;cursor:pointer;width:34px;height:34px;border:1px solid #E5E5E5;background:white;border-radius:50%;font-size:18px;color:#646464;transition:background .18s,border-color .18s,color .18s}
+.story-carousel-arrow:hover,.story-carousel-arrow:focus-visible{background:#FFF3F7;color:#B90034;border-color:#F2C7D2}
+.story-carousel-dots{display:flex;gap:8px;align-items:center}
+.story-dot{border:0;padding:0;cursor:pointer;background:#D7D9DE;width:7px;height:7px;border-radius:7px;transition:all .2s ease}
+.story-dot.active{background:#FF0E49;width:22px}
+.story-dot:focus-visible{outline:2px solid #FF0E49;outline-offset:4px}
+.story-carousel-caption{font-size:10px;color:#A1A1A1;border-top:1px solid #F3F3F3;padding-top:12px;margin-top:11px;line-height:1.55}
+@media(max-width:1230px){.story-funnel-body{grid-template-columns:minmax(185px,1fr) minmax(260px,1.18fr) minmax(220px,.95fr);gap:18px;padding:20px 22px}.story-step-text strong{font-size:12.5px}.story-step-text span{font-size:11px}.story-step-num{width:46px;height:46px;font-size:18px}.story-stage{height:94px}.story-carousel{padding:16px 14px 13px}.story-slide h3{font-size:15px}}
+@media(max-width:950px){.story-funnel-body{grid-template-columns:1fr 1fr;gap:16px}.story-steps{grid-column:1}.story-funnel-visual{grid-column:2}.story-carousel{grid-column:1/-1;min-height:265px}.story-carousel-viewport{min-height:166px}.story-stage{height:95px}}
+@media(max-width:580px){.story-funnel-body{grid-template-columns:1fr;padding:17px;min-height:0}.story-steps{grid-column:1}.story-step{min-height:67px}.story-funnel-visual{grid-column:1}.story-carousel{grid-column:1}.story-stage{height:84px}}
+@media(prefers-reduced-motion:reduce){.story-slide{animation:none}.story-stage,.story-carousel-arrow,.story-dot{transition:none}}
+
+/* V33 — Dos tarjetas independientes de ancho equivalente (embudo + carrusel). */
+.story-dual-columns{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.story-dual-card{display:flex;flex-direction:column;min-width:0}
+.story-dual-card>.card-head{min-height:72px}
+.story-dual-card>.story-dual-body{padding:21px 25px 19px;display:flex;flex-direction:column;flex:1;min-height:392px}
+.simple-funnel{--funnel-max:82; width:min(100%,440px);margin:auto;display:flex;align-items:center;flex-direction:column;gap:12px;justify-content:center;min-height:320px}
+.simple-stage{height:94px;flex-shrink:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);transition:transform .22s ease, box-shadow .22s ease, filter .22s ease, width .35s ease;line-height:1.15;text-align:center;cursor:pointer;box-shadow:0 2px 0 rgba(255,255,255,.45) inset,0 0 0 rgba(0,0,0,0);position:relative}
+.simple-stage:hover,.simple-stage:focus-visible{transform:translateY(-2px);filter:saturate(1.04);box-shadow:0 10px 22px rgba(33,38,45,.12)}
+.simple-stage:focus-visible{outline:2px solid #ffd4df;outline-offset:4px}
+.simple-all{background:#d4d7dc;color:#2e3540}
+.simple-called{background:#737c8d;color:white}
+.simple-spoke{background:#FF0E49;color:white}
+.simple-stage-label{font-size:13px;font-weight:550}
+.simple-stage strong{font-size:27px;letter-spacing:-.7px;font-weight:700;font-variant-numeric:tabular-nums}
+.simple-stage span:last-child{font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.simple-funnel-note{font-size:10px;line-height:1.4;color:#9a9a9a;text-align:center;margin-top:8px}
+.story-dual-results>.story-dual-body{padding:18px 23px 17px}
+.story-dual-results .story-carousel{border:none;border-radius:0;min-height:0;width:100%;flex:1;padding:0;display:flex;flex-direction:column;background:transparent;gap:11px;align-items:center}
+.story-dual-results .story-carousel-top{width:100%;max-width:420px;margin:0 auto;padding:4px 4px 2px}
+.story-dual-results .story-carousel-viewport{width:100%;display:block;flex:1;overflow:visible;min-height:354px;padding:8px 0 6px;position:relative}
+.story-carousel-track{position:relative;width:100%;height:100%;min-height:340px;transform:none!important;transition:none;will-change:auto}
+.story-dual-results .story-slide{display:flex!important;box-sizing:border-box;position:absolute;top:50%;left:50%;width:min(100%,320px);max-width:320px;height:auto;min-width:0;min-height:320px;aspect-ratio:1 / 1;margin:0;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:none!important;border:1px solid #E7E7E7;border-radius:18px;background:#fff;padding:22px 24px;box-shadow:0 10px 24px rgba(27,30,36,.08);transform:translate(-50%,-50%) scale(.96);transition:transform .45s cubic-bezier(.22,.68,0,1), opacity .35s ease, box-shadow .35s ease, filter .35s ease;opacity:0;pointer-events:none;z-index:1}
+.story-dual-results .story-slide[aria-hidden="true"]{visibility:visible}
+.story-dual-results .story-slide.is-active{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;z-index:3;box-shadow:0 16px 34px rgba(27,30,36,.10)}
+.story-dual-results .story-slide.is-prev{opacity:.28;transform:translate(calc(-50% - 110px),calc(-50% + 2px)) scale(.94) rotate(-2deg);z-index:1;pointer-events:none;filter:saturate(.92)}
+.story-dual-results .story-slide.is-next{opacity:.34;transform:translate(calc(-50% + 110px),calc(-50% - 2px)) scale(.95) rotate(2deg);z-index:2;pointer-events:none;filter:saturate(.94)}
+.story-dual-results .story-slide.is-hidden{opacity:0;transform:translate(-50%,-50%) scale(.9);z-index:0;pointer-events:none}
+.story-dual-results .story-slide h3{font-size:18px;line-height:1.25;margin:0 0 12px;text-align:center}
+.story-dual-results .story-slide p{margin:0;color:#6e6e6e;font-size:12px;line-height:1.5;text-align:center}
+.story-dual-results .story-slide-tag{align-self:center;font-size:10px;font-weight:700;color:#C80E42;letter-spacing:1.1px;margin-bottom:12px;text-align:center}
+.story-dual-results .story-slide-main{justify-content:center;align-items:center;flex-direction:column;gap:6px;margin:8px 0 12px}
+.story-dual-results .story-slide-main strong{font-size:50px;line-height:1;letter-spacing:-1.5px}
+.story-dual-results .story-slide-main span{font-size:15px;font-weight:700}
+.story-dual-results .story-slide-note{width:100%;padding-top:13px;margin-top:14px;border-top:1px solid #F1F1F1;font-size:11px;line-height:1.55;color:#888;text-align:center}
+.story-dual-results .story-carousel-footer{width:100%;padding-top:2px;justify-content:center;gap:31px}
+.story-dual-results .story-carousel-caption{width:100%;margin-top:3px;padding:9px 2px 0;text-align:center}
+@media(max-width:880px){.story-dual-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.story-dual-card>.story-dual-body{min-height:0;padding:17px}.simple-funnel{min-height:270px;max-width:370px}.simple-stage{height:81px}.story-dual-results .story-carousel-viewport{min-height:314px}.story-carousel-track{min-height:300px}.story-dual-results .story-slide{width:min(100%,270px);max-width:270px;min-height:270px;aspect-ratio:1 / 1;padding:18px 18px 20px;border-radius:16px}.story-dual-results .story-slide.is-prev{transform:translate(calc(-50% - 52px),calc(-50% + 2px)) scale(.94) rotate(-2deg)}.story-dual-results .story-slide.is-next{transform:translate(calc(-50% + 52px),calc(-50% - 2px)) scale(.95) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.story-carousel-track,.simple-stage{transition:none}}
+
+/* V37: métricas pequeñas integradas a la tarjeta del embudo; sin carrusel */
+.funnel-combined-card .funnel-combined-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(175px,.85fr);align-items:center;gap:12px;min-height:392px;padding:18px 19px 17px}
+.funnel-combined-visual{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.funnel-combined-visual .simple-funnel{width:100%;max-width:360px;min-height:314px;gap:10px}
+.funnel-combined-visual .simple-stage{height:92px}
+.funnel-combined-metrics{display:flex;flex-direction:column;gap:9px;min-width:0}
+.funnel-mini-metric{background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:13px 13px 11px;min-height:102px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:border-color .2s ease,box-shadow .2s ease}
+.funnel-mini-metric:hover{border-color:#f4c9d5;box-shadow:0 3px 12px rgba(33,33,38,.035)}
+.funnel-mini-heading{color:#545454;font-size:11.5px;font-weight:550;line-height:1.3}
+.funnel-mini-value{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.funnel-mini-value strong{font-size:28px;font-weight:650;line-height:1.05;letter-spacing:-.65px;color:#272727}
+.funnel-mini-value span{font-size:12px;color:#FF0E49;font-weight:600}
+.funnel-mini-caption{font-size:10px;color:#8a8a8a;line-height:1.35}
+.funnel-mini-caption b{color:#c30b40;font-weight:550}
+.funnel-mini-status{font-size:19px;line-height:1.2;color:#797979;font-weight:550}
+.coverage-single-row{grid-template-columns:minmax(0,1fr)}
+.coverage-single-row .coverage-card .card-body{width:min(100%,760px);margin-inline:auto;box-sizing:border-box}
+@media(max-width:1320px){.funnel-combined-card .funnel-combined-body{grid-template-columns:minmax(0,1.05fr) minmax(155px,.9fr);gap:8px;padding:17px 13px}.funnel-mini-metric{padding:11px 10px}.funnel-mini-heading{font-size:11px}.funnel-combined-visual .simple-stage{height:83px}.funnel-combined-visual .simple-funnel{min-height:288px}}
+@media(max-width:880px){.funnel-combined-card .funnel-combined-body{grid-template-columns:minmax(0,1.2fr) minmax(175px,.85fr);gap:15px;padding:20px}.funnel-combined-visual .simple-funnel{min-height:288px}}
+@media(max-width:540px){.funnel-combined-card .funnel-combined-body{grid-template-columns:1fr;gap:11px;padding:17px}.funnel-combined-visual .simple-funnel{min-height:250px;max-width:380px}.funnel-combined-visual .simple-stage{height:75px}.funnel-combined-metrics{gap:8px}.funnel-mini-metric{min-height:78px;padding:10px 14px}}
+
+
+/* V38 — Nuevos análisis: matriz por escuela, relaciones motivo-apoyo y tiempo a llamada.
+   Solo estilos de las tarjetas nuevas; respetamos el resto de la identidad SISE. */
+.insight-row .card{display:flex;flex-direction:column}
+.insight-row .card-body{flex:1;display:flex;flex-direction:column;min-height:388px;padding:16px 19px 13px}
+.insight-matrix{display:grid;gap:5px;align-content:start;padding:5px 0 10px}
+.insight-matrix-head,.insight-matrix-data{display:grid;grid-template-columns:minmax(128px,1.55fr) repeat(5,minmax(48px,1fr));column-gap:5px;align-items:center}
+.insight-matrix-head{margin:0 0 6px;color:#828282}
+.insight-matrix-head span{font-size:10px;text-align:center;font-weight:600;line-height:1.22;overflow-wrap:anywhere}
+.insight-matrix-head span:first-child{text-align:left}
+.insight-matrix-row{display:contents}
+.insight-matrix-name{font-size:10.5px;line-height:1.3;color:#4f4f4f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insight-matrix-cell{border:1px solid #ececed;border-radius:6px;padding:0;min-width:0;height:30px;color:#353535;display:grid;place-items:center;font-size:10px;font-weight:660;font-variant-numeric:tabular-nums;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;background:#f5f5f5}
+.insight-matrix-cell:hover,.insight-matrix-cell:focus-visible{border-color:#e79bb1;transform:translateY(-1px);box-shadow:0 2px 8px #FF0E4918;position:relative;z-index:2}
+.insight-matrix-cell.is-selected{outline:2px solid #FF0E49;outline-offset:1px}
+.insight-matrix-cell.is-empty{color:#a5a5a5;background:#fafafa;cursor:default}
+.insight-matrix-legend{margin:5px 0 10px;display:flex;gap:7px;align-items:center;justify-content:flex-end;font-size:10px;color:#929292}
+.insight-matrix-gradient{width:112px;height:7px;border-radius:99px;background:linear-gradient(90deg,#f7f7f7,#ffc0d1,#FF0E49)}
+.insight-relations{display:grid;gap:9px;padding:5px 0 12px;align-content:start}
+.insight-pair{display:grid;grid-template-columns:minmax(0,56%) minmax(0,44%);align-items:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:6px 9px;text-align:left;background:transparent;color:#484848;cursor:pointer;width:100%;transition:background .2s,border-color .2s}
+.insight-pair:hover,.insight-pair:focus-visible,.insight-pair.is-selected{border-color:#f3dce3;background:#fff3f7}
+.insight-pair-name{min-width:0;font-size:10.5px;line-height:1.35}
+.insight-pair-name strong{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insight-pair-name span{font-size:10px;color:#8c8c8c;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insight-pair-value{min-width:0;display:flex;align-items:center;gap:8px}
+.insight-pair-track{min-width:0;flex:1;height:13px;border-radius:99px;background:#f0f0f0;overflow:hidden}
+.insight-pair-fill{display:block;height:100%;border-radius:99px;background:#828a97;transition:width .35s}
+.insight-pair-num{width:49px;flex-shrink:0;text-align:right;font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}
+.insight-info{font-size:10px;color:#999;line-height:1.5;border-top:1px solid #f0f0f0;padding-top:10px;margin-top:auto}
+.insight-empty{display:grid;place-items:center;color:#999;font-size:11px;padding:40px 10px;text-align:center}
+.ops-delay-card{margin-bottom:17px}
+.ops-delay-card .card-body{padding:16px 20px 17px}
+.ops-delay-content{width:min(100%,650px);margin:0 auto;display:grid;gap:12px}
+.ops-delay-item{width:100%;display:grid;grid-template-columns:minmax(126px,1fr) minmax(180px,2fr) 72px;gap:14px;align-items:center;text-align:left;padding:8px 10px;background:transparent;border:1px solid transparent;border-radius:9px;transition:background .2s,border-color .2s;cursor:pointer;color:#454545}
+.ops-delay-item:hover,.ops-delay-item:focus-visible,.ops-delay-item.is-selected{background:#fff3f7;border-color:#f5d7e1}
+.ops-delay-title{font-size:12px}
+.ops-delay-track{height:15px;background:#f1f1f1;border-radius:99px;overflow:hidden}
+.ops-delay-fill{display:block;height:100%;background:#818997;border-radius:99px;transition:width .3s}
+.ops-delay-num{font-size:12px;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ops-delay-foot{width:min(100%,650px);margin:14px auto 0;padding-top:10px;border-top:1px solid #f0f0f0;display:flex;gap:9px;align-items:start;justify-content:space-between;color:#999;font-size:10px;line-height:1.5}
+.ops-delay-foot b{color:#c91447}
+@media(max-width:1150px){.insight-matrix-head,.insight-matrix-data{grid-template-columns:minmax(105px,1.4fr) repeat(5,minmax(43px,1fr))}.insight-matrix-name{font-size:10px}.insight-matrix-head span{font-size:9px}.insight-pair{grid-template-columns:minmax(0,55%) minmax(0,45%)}}
+@media(max-width:880px){.insight-row{grid-template-columns:1fr}.insight-row .card-body{min-height:0}.insight-matrix-head,.insight-matrix-data{grid-template-columns:minmax(150px,1.5fr) repeat(5,minmax(60px,1fr))}}
+@media(max-width:580px){.insight-matrix{overflow-x:auto}.insight-matrix-head,.insight-matrix-data{min-width:505px}.ops-delay-item{grid-template-columns:1fr 1.7fr 60px;gap:7px;padding:6px 3px}.ops-delay-title{font-size:10px}.ops-delay-num{font-size:10px}.ops-delay-foot{display:block}}
+
+
+/* V41 · Composición editorial, tres columnas de base con módulos 1:2 / 2:1 / 1:2.
+   Mantener la misma línea visual SISE: blancos, contornos finos, coral y plomos. */
+.story-flex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 15px;align-items:stretch}
+.story-flex-grid>.card{display:flex;min-width:0;flex-direction:column;min-height:0;overflow:hidden}
+.story-flex-grid .card-head{padding:15px 17px 13px;min-height:71px;gap:10px}
+.story-flex-grid .card-head h2{font-size:14px;line-height:1.3;letter-spacing:-.17px;margin:0 0 4px}
+.story-flex-grid .card-head p{font-size:10px;line-height:1.35}
+.story-flex-grid .count{font-size:9px;padding:5px 8px}
+.story-flex-grid>.card>.card-body{min-height:0;flex:1;padding:14px 16px 15px}
+.story-flex-row-1>.card{min-height:405px}
+.story-flex-row-2>.card{min-height:413px}
+.story-flex-row-3>.card{min-height:386px}
+/* Tamaños jerárquicos por fila y no por gráfico. */
+.story-flex-row-1>.card:first-child,.story-flex-row-2>.card:last-child,.story-flex-row-3>.card:first-child{grid-column:span 1}
+.story-flex-row-1>.card:last-child,.story-flex-row-2>.card:first-child,.story-flex-row-3>.card:last-child{grid-column:span 2}
+/* Dona compacta y leyenda en dos filas, centradas para que no se apriete. */
+.story-flex-row-1 .chart-pair-card>.card-body{display:flex;flex-direction:column;justify-content:space-between}
+.story-flex-row-1 .donut-layout{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:0!important;width:100%;flex:1}
+.story-flex-row-1 .donut-visual{width:min(100%,222px);max-width:222px;flex-shrink:0;aspect-ratio:340 / 300}
+.story-flex-row-1 .donut-center{width:74px;gap:1px}
+.story-flex-row-1 .donut-center strong{font-size:27px}
+.story-flex-row-1 .donut-center span{font-size:9px}
+.story-flex-row-1 .donut-callout text{font-size:13px}
+.story-flex-row-1 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 4px;width:100%;padding:0}
+.story-flex-row-1 .legend-btn{grid-template-columns:9px minmax(0,1fr) 17px;min-height:43px;padding:5px;border:1px solid transparent;border-radius:7px;gap:4px;font-size:9px;line-height:1.22}
+.story-flex-row-1 .legend-btn:hover,.story-flex-row-1 .legend-btn.selected{border-color:#f8d3dd}
+.story-flex-row-1 .legend-text{font-size:9px!important;line-height:1.25}
+.story-flex-row-1 .legend-n{font-size:10px!important;min-width:0}
+.story-flex-row-1 .chart-info-row{min-height:24px;margin-top:6px;padding-top:5px}
+/* Embudo: aprovechar el ancho extra; etapas siempre decrecientes, métricas verticales. */
+.story-flex-row-1 .funnel-combined-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:18px;align-items:center;padding:19px 20px;min-height:0}
+.story-flex-row-1 .funnel-combined-visual{min-width:0}
+.story-flex-row-1 .simple-funnel{width:min(100%,345px);min-height:285px;max-width:345px;gap:10px}
+.story-flex-row-1 .simple-stage{height:86px}
+.story-flex-row-1 .simple-stage-label{font-size:12px}
+.story-flex-row-1 .simple-stage strong{font-size:26px}
+.story-flex-row-1 .simple-stage span:last-child{font-size:10px}
+.story-flex-row-1 .simple-funnel-note{font-size:10px}
+.story-flex-row-1 .funnel-combined-metrics{display:grid;grid-template-columns:1fr;gap:8px;min-width:0}
+.story-flex-row-1 .funnel-mini-metric{min-height:81px;padding:12px 14px;border-radius:9px;gap:5px}
+.story-flex-row-1 .funnel-mini-heading{font-size:11px}
+.story-flex-row-1 .funnel-mini-value strong{font-size:25px}
+.story-flex-row-1 .funnel-mini-value span{font-size:11px}
+.story-flex-row-1 .funnel-mini-caption{font-size:9px}
+.story-flex-row-1 .funnel-mini-status{font-size:16px}
+/* Gráfico de líneas: relación SVG estable y espacio suficiente para etiquetas finales. */
+.story-flex-row-2 .coverage-card>.card-body{display:flex;flex-direction:column;justify-content:center;padding:12px 23px 18px}
+.story-flex-row-2 .coverage-card .trend-rate-wrap{width:min(100%,620px)!important;max-width:620px;height:224px!important;margin:0 auto!important}
+.story-flex-row-2 .coverage-card .trend-labels{width:min(100%,620px)!important;max-width:620px;padding-left:6%;padding-right:10%;font-size:10px;margin:6px auto 0!important}
+.story-flex-row-2 .coverage-card .coverage-legend{margin-top:23px;gap:10px 18px;justify-content:center}
+.story-flex-row-2 .coverage-card .coverage-legend .item{font-size:11px}
+.story-flex-row-2 .coverage-card .coverage-legend .swatch{width:23px;flex-basis:23px}
+/* Motivos: barras y etiquetas en columnas equilibradas; 9 categorías visibles. */
+.story-flex-row-2 .chart-pair-card>.card-body,.story-flex-row-3 .chart-pair-card>.card-body{display:flex;flex-direction:column;padding:13px 14px 12px}
+.story-flex-row-2 .motive-bars,.story-flex-row-3 .motive-bars{width:100%!important;max-width:none;margin:0 auto!important;gap:5px}
+.story-flex-row-2 .motive-bars .bar-row,.story-flex-row-3 .motive-bars .bar-row{grid-template-columns:minmax(0,53%) minmax(0,47%);min-height:31px;padding:3px 3px}
+.story-flex-row-2 .motive-bars .bar-head,.story-flex-row-3 .motive-bars .bar-head{padding-right:6px}
+.story-flex-row-2 .motive-bars .bar-name,.story-flex-row-3 .motive-bars .bar-name{font-size:10px!important;line-height:1.28}
+.story-flex-row-2 .motive-bars .bar-graphic,.story-flex-row-3 .motive-bars .bar-graphic{grid-template-columns:minmax(0,1fr) 39px;gap:5px}
+.story-flex-row-2 .motive-bars .bar-track,.story-flex-row-3 .motive-bars .bar-track{height:10px;max-width:none;flex:1}
+.story-flex-row-2 .motive-bars .bar-n,.story-flex-row-3 .motive-bars .bar-n{font-size:10px!important;text-align:right;min-width:0}
+.story-flex-row-2 .chart-info-row,.story-flex-row-3 .chart-info-row{margin-top:auto;min-height:26px;padding-top:6px}
+/* Necesidades: seis bandas más aireadas. */
+.story-flex-row-3 .needs-pair-card .need-bars .bar-row{min-height:42px}
+.story-flex-row-3 .needs-pair-card .need-bars{gap:8px}
+/* Relaciones motivo-necesidad: ancho doble, rótulos completos sin truncar. */
+.story-flex-row-3 .insight-relations{display:grid;gap:7px;padding:2px 0 8px;align-content:start}
+.story-flex-row-3 .insight-pair{grid-template-columns:minmax(0,61%) minmax(0,39%);gap:12px;min-height:35px;padding:5px 8px}
+.story-flex-row-3 .insight-pair-name{font-size:11px;line-height:1.24}
+.story-flex-row-3 .insight-pair-name strong{white-space:normal;overflow:visible;text-overflow:clip}
+.story-flex-row-3 .insight-pair-name span{font-size:10px;white-space:normal;overflow:visible;text-overflow:clip}
+.story-flex-row-3 .insight-pair-track{height:11px}
+.story-flex-row-3 .insight-pair-num{font-size:11px;width:49px}
+.story-flex-row-3 .insight-info{margin-top:auto;font-size:10px;line-height:1.38;padding-top:9px}
+/* En pantallas intermedias, mantener la jerarquía sin aplastar las etiquetas. */
+@media(max-width:1170px){
+ .story-flex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .story-flex-grid>.card{grid-column:span 1!important;min-height:390px}
+ .story-flex-row-1>.card:last-child,.story-flex-row-2>.card:first-child,.story-flex-row-3>.card:last-child{grid-column:span 2!important}
+ .story-flex-row-1 .donut-layout{min-height:260px!important}
+ .story-flex-row-2 .motive-bars .bar-row,.story-flex-row-3 .motive-bars .bar-row{grid-template-columns:minmax(0,54%) minmax(0,46%)}
+}
+@media(max-width:780px){
+ .story-flex-grid{grid-template-columns:minmax(0,1fr)}
+ .story-flex-grid>.card{grid-column:span 1!important;min-height:0}
+ .story-flex-row-1 .funnel-combined-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .story-flex-row-2 .coverage-card .trend-rate-wrap{height:205px!important}
+ .story-flex-row-3 .insight-pair{grid-template-columns:minmax(0,60%) minmax(0,40%)}
+}
+@media(max-width:480px){
+ .story-flex-row-1 .funnel-combined-body{grid-template-columns:1fr}
+ .story-flex-row-1 .funnel-combined-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .story-flex-row-1 .funnel-mini-metric{min-height:82px;padding:8px}
+ .story-flex-row-2 .motive-bars .bar-row,.story-flex-row-3 .motive-bars .bar-row{grid-template-columns:1fr;gap:3px}
+ .story-flex-row-3 .insight-pair{grid-template-columns:1fr;gap:5px}
+}
+
+/* V42 · composición narrativa: panorama/contacto → evolución → dónde/por qué/qué ayuda. */
+.story-trend-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.story-trend-row>.coverage-card{grid-column:span 3;min-height:317px;max-height:353px}
+.story-trend-row .coverage-card>.card-body{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 22px 16px}
+.story-trend-row .coverage-card .trend-rate-wrap{height:211px!important;width:min(100%,690px)!important;max-width:690px;margin:0 auto!important}
+.story-trend-row .coverage-card .trend-labels{width:min(100%,690px)!important;max-width:690px!important;margin:4px auto 0!important;padding-left:6%;padding-right:10%;font-size:10px}
+.story-trend-row .coverage-card .coverage-legend{justify-content:center;gap:10px 22px;margin-top:11px}
+.story-trend-row .coverage-card .coverage-legend .item{font-size:10.5px}
+.story-diagnosis-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.story-diagnosis-three>.card{grid-column:span 1!important;min-height:428px;display:flex;flex-direction:column}
+.story-diagnosis-three>.card>.card-body{padding:12px 14px 13px;flex:1;display:flex;flex-direction:column;min-height:0}
+.story-diagnosis-three .motive-bars{width:100%!important;max-width:none;margin:0!important;gap:5px}
+.story-diagnosis-three .motive-bars .bar-row{grid-template-columns:minmax(0,58%) minmax(0,42%);min-height:31px;padding:3px 2px}
+.story-diagnosis-three .motive-bars .bar-head{padding-right:5px}
+.story-diagnosis-three .motive-bars .bar-name{font-size:10px!important;line-height:1.3}
+.story-diagnosis-three .motive-bars .bar-graphic{grid-template-columns:minmax(0,1fr) 39px;gap:5px}
+.story-diagnosis-three .motive-bars .bar-track{height:10px;max-width:none}
+.story-diagnosis-three .motive-bars .bar-n{font-size:10px!important;white-space:nowrap}
+.story-diagnosis-three .chart-info-row{min-height:25px;padding-top:5px;margin-top:auto}
+.story-diagnosis-three .needs-pair-card .need-bars{gap:8px}
+.story-diagnosis-three .needs-pair-card .need-bars .bar-row{min-height:43px}
+.ranking-list{display:flex;flex-direction:column;gap:7px;padding:8px 0 8px;flex:1;justify-content:flex-start}
+.ranking-row{display:grid;grid-template-columns:minmax(0,48%) minmax(0,34%) minmax(48px,18%);align-items:center;gap:7px;width:100%;border:1px solid transparent;background:transparent;text-align:left;border-radius:8px;padding:8px 5px;min-height:47px;color:#414141;font:inherit;cursor:pointer;transition:background .18s ease}
+.ranking-row:hover,.ranking-row:focus-visible,.ranking-row.is-selected{background:#FFF3F6;outline:none}
+.ranking-label{font-size:10.5px;line-height:1.25;overflow-wrap:anywhere}
+.ranking-bar-shell{height:10px;border-radius:999px;background:#EFF0F2;overflow:hidden;display:block}
+.ranking-bar{height:100%;display:block;background:#FF0E49;border-radius:999px;transition:width .25s ease}
+.ranking-value{font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;gap:1px}
+.ranking-value b{font-size:11px;font-weight:650}
+.ranking-value small{font-size:9px;color:#939393}
+@media(max-width:1190px){.story-diagnosis-three{grid-template-columns:repeat(2,minmax(0,1fr))}.story-diagnosis-three>.card{min-height:415px}.story-diagnosis-three>.card:last-child{grid-column:span 2!important;min-height:335px}.story-diagnosis-three .needs-pair-card .need-bars{max-width:780px!important;margin:0 auto!important}}
+@media(max-width:760px){.story-diagnosis-three{grid-template-columns:minmax(0,1fr)}.story-diagnosis-three>.card,.story-diagnosis-three>.card:last-child{grid-column:span 1!important;min-height:auto}.story-trend-row>.coverage-card{min-height:320px;max-height:none}.ranking-row{grid-template-columns:minmax(0,48%) minmax(0,34%) minmax(48px,18%)}}
+@media(max-width:480px){.story-diagnosis-three .motive-bars .bar-row{grid-template-columns:1fr;row-gap:5px;padding:5px 3px}.ranking-list{gap:4px}.ranking-row{min-height:45px;padding:7px 3px}}
+
+
+/* V43 — Composición más compacta y jerarquizada */
+.compact-top-three,.compact-bottom-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 15px;align-items:stretch}
+.compact-mid-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 15px;align-items:stretch}
+.compact-mid-row>.coverage-card{grid-column:span 2;min-height:314px;max-height:none}
+.compact-mid-row>.chart-pair-card{grid-column:span 1;min-height:314px}
+.compact-top-three>.card,.compact-bottom-three>.card,.compact-mid-row>.card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.compact-top-three .card-head,.compact-bottom-three .card-head,.compact-mid-row .card-head{padding:15px 17px 13px;min-height:71px;gap:10px}
+.compact-top-three .card-head h2,.compact-bottom-three .card-head h2,.compact-mid-row .card-head h2{font-size:14px;line-height:1.28;letter-spacing:-.17px;margin:0 0 4px}
+.compact-top-three .card-head p,.compact-bottom-three .card-head p,.compact-mid-row .card-head p{font-size:10px;line-height:1.35}
+.compact-top-three .count,.compact-bottom-three .count,.compact-mid-row .count{font-size:9px;padding:5px 8px}
+.compact-top-three>.card>.card-body,.compact-bottom-three>.card>.card-body,.compact-mid-row>.card>.card-body{padding:13px 15px 14px;flex:1;min-height:0}
+
+/* Fila 1: dona, embudo y ranking */
+.compact-top-three>.card{min-height:360px}
+.compact-top-three .chart-pair-card>.card-body{display:flex;flex-direction:column;justify-content:space-between}
+.compact-top-three .donut-layout{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:0!important;width:100%;flex:1}
+.compact-top-three .donut-visual{width:min(100%,220px);max-width:220px;flex-shrink:0;aspect-ratio:340 / 300}
+.compact-top-three .donut-center{width:74px;gap:1px}.compact-top-three .donut-center strong{font-size:27px}.compact-top-three .donut-center span{font-size:9px}
+.compact-top-three .donut-callout text{font-size:13px}
+.compact-top-three .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 4px;width:100%;padding:0 1px}
+.compact-top-three .legend-btn{min-height:56px;padding:7px 9px;grid-template-columns:11px minmax(0,1fr) 28px;column-gap:8px}
+.compact-top-three .legend-label{font-size:9.8px;line-height:1.22}.compact-top-three .legend-n{font-size:10px}
+.compact-top-three .chart-info-row,.compact-mid-row .chart-info-row,.compact-bottom-three .chart-info-row{min-height:24px;padding-top:5px;margin-top:auto}
+.compact-top-three .funnel-combined-card .funnel-combined-body{display:block;min-height:0;padding:14px 18px 12px}
+.compact-top-three .funnel-combined-metrics{display:none}
+.compact-top-three .funnel-combined-visual{height:100%;justify-content:center}
+.compact-top-three .funnel-combined-visual .simple-funnel{max-width:335px;min-height:268px;gap:9px}
+.compact-top-three .funnel-combined-visual .simple-stage{height:74px}
+.compact-top-three .simple-stage-label{font-size:11px}.compact-top-three .simple-stage strong{font-size:22px}.compact-top-three .simple-stage span{font-size:10px}
+.compact-top-three .simple-funnel-note{margin-top:10px;font-size:9.5px}
+.compact-top-three .ranking-list{gap:5px;padding:3px 0 2px}
+.compact-top-three .ranking-row{grid-template-columns:minmax(0,44%) minmax(0,36%) minmax(46px,20%);padding:7px 4px;min-height:40px}
+.compact-top-three .ranking-label{font-size:10px}.compact-top-three .ranking-bar-shell{height:9px}
+.compact-top-three .ranking-value b{font-size:10.5px}.compact-top-three .ranking-value small{font-size:8.5px}
+
+/* Fila 2: línea ancha + motivos */
+.compact-mid-row .coverage-card>.card-body{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 18px 14px}
+.compact-mid-row .coverage-card .trend-rate-wrap{height:184px!important;width:min(100%,610px)!important;max-width:610px;margin:0 auto!important}
+.compact-mid-row .coverage-card .trend-labels{width:min(100%,610px)!important;max-width:610px!important;margin:2px auto 0!important;padding-left:6%;padding-right:8%;font-size:10px}
+.compact-mid-row .coverage-card .coverage-legend{justify-content:center;gap:10px 18px;margin-top:20px}
+.compact-mid-row .coverage-card .coverage-legend .item{font-size:10px}
+.compact-mid-row .motive-bars{width:100%!important;max-width:none;margin:0!important;gap:4px}
+.compact-mid-row .motive-bars .bar-row{grid-template-columns:minmax(0,59%) minmax(0,41%);min-height:28px;padding:3px 2px}
+.compact-mid-row .motive-bars .bar-head{padding-right:5px}.compact-mid-row .motive-bars .bar-name{font-size:10px!important;line-height:1.24}
+.compact-mid-row .motive-bars .bar-graphic{grid-template-columns:minmax(0,1fr) 39px;gap:5px}.compact-mid-row .motive-bars .bar-track{height:10px}.compact-mid-row .motive-bars .bar-n{font-size:10px!important;white-space:nowrap}
+
+/* Fila 3: necesidades + tablas */
+.compact-bottom-three>.card{min-height:350px}
+.compact-bottom-three .motive-bars{width:100%!important;max-width:none;margin:0!important;gap:5px}
+.compact-bottom-three .motive-bars .bar-row{grid-template-columns:minmax(0,59%) minmax(0,41%);min-height:31px;padding:3px 2px}
+.compact-bottom-three .motive-bars .bar-head{padding-right:5px}.compact-bottom-three .motive-bars .bar-name{font-size:10px!important;line-height:1.24}
+.compact-bottom-three .motive-bars .bar-graphic{grid-template-columns:minmax(0,1fr) 39px;gap:5px}.compact-bottom-three .motive-bars .bar-track{height:10px}.compact-bottom-three .motive-bars .bar-n{font-size:10px!important;white-space:nowrap}
+.compact-bottom-three .table-scroll{max-height:272px!important}
+.compact-bottom-three table{font-size:11px}
+
+@media(max-width:1260px){.compact-top-three,.compact-bottom-three,.compact-mid-row{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-mid-row>.coverage-card{grid-column:span 2}.compact-top-three .funnel-combined-card{grid-column:span 1}.compact-bottom-three>.card,.compact-top-three>.card{min-height:340px}}
+@media(max-width:820px){.compact-top-three,.compact-bottom-three,.compact-mid-row{grid-template-columns:1fr}.compact-mid-row>.coverage-card{grid-column:span 1}}
+
+/* V45 · Jerarquía tipográfica y alineación de tablas (no afecta métricas ni filtros). */
+#pane-analisis .card-head h2,
+#pane-operativa .card-head h2{font-weight:600!important;letter-spacing:-.18px}
+#pane-analisis .count,#pane-operativa .count{font-weight:600}
+/* Encabezados con peso moderado; datos sin negrita innecesaria. */
+#dashboardArea table th{font-weight:600;vertical-align:middle;line-height:1.4}
+#dashboardArea table td{font-weight:400;vertical-align:middle;line-height:1.45}
+#dashboardArea table td.student,
+#dashboardArea table .student{font-weight:400}
+#dashboardArea table td.num,
+#dashboardArea table .num{font-weight:500;font-variant-numeric:tabular-nums}
+#dashboardArea table th.center,#dashboardArea table td.center{text-align:center}
+#dashboardArea table th:last-child,#dashboardArea table td:last-child{border-right:0}
+/* Mismos límites de columnas para encabezado rojo y cuerpo. */
+#pane-analisis .compact-summary-table,
+#pane-analisis .academic-units-table{table-layout:fixed;width:100%;border-collapse:collapse}
+#pane-analisis .compact-summary-table th,
+#pane-analisis .academic-units-table th{padding:12px 13px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.28);white-space:normal}
+#pane-analisis .compact-summary-table td,
+#pane-analisis .academic-units-table td{padding:12px 13px;box-sizing:border-box;border-right:1px solid #E7E9EC;overflow-wrap:break-word;white-space:normal}
+#pane-analisis .compact-summary-table th:last-child,
+#pane-analisis .academic-units-table th:last-child,
+#pane-analisis .compact-summary-table td:last-child,
+#pane-analisis .academic-units-table td:last-child{border-right:0}
+#pane-analisis .academic-units-table{min-width:1020px}
+#pane-analisis .academic-units-table th:not(:first-child),
+#pane-analisis .academic-units-table td:not(:first-child){text-align:center}
+#pane-analisis .compact-summary-table th:nth-child(2),
+#pane-analisis .compact-summary-table td:nth-child(2){text-align:center}
+
+/* Encabezados visibles y alineados al desplazar cada tabla. */
+#pane-analisis .compact-summary-table thead th,
+#pane-analisis .academic-units-table thead th{position:sticky;top:0;z-index:1;background:var(--red)}
+
+/* V46 — título completo arriba; subtítulo y total alineados abajo. Solo encabezados de gráficos. */
+#pane-analisis .card-head.head-under{display:block;min-height:80px;padding:14px 17px 12px}
+#pane-analisis .card-head.head-under>div{width:100%;min-width:0}
+#pane-analisis .card-head.head-under h2{font-size:14px;font-weight:600;letter-spacing:-.17px;line-height:1.25;white-space:nowrap;margin:0 0 9px;max-width:100%}
+#pane-analisis .card-head.head-under .head-meta-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:23px}
+#pane-analisis .card-head.head-under .head-meta-line p{flex:1;min-width:0;line-height:1.35;margin:0;color:#858585;font-size:10px;font-weight:400}
+#pane-analisis .card-head.head-under .head-meta-line .count{position:static;flex-shrink:0;align-self:center;font-size:9px;font-weight:600;padding:5px 9px;white-space:nowrap}
+@media(max-width:560px){#pane-analisis .card-head.head-under h2{white-space:normal;font-size:13px}}
+
+
+/* V47 — Ajustes de jerarquía, sin alterar alturas, anchos ni proporciones de tarjetas y gráficos. */
+#pane-analisis .legend-btn .legend-label{font-size:9px!important;line-height:1.22!important;font-weight:400!important}
+#pane-analisis .legend-btn .legend-n{font-size:10px!important;font-weight:600!important}
+
+/* La ayuda es homogénea: información breve en una tarjeta flotante; no mueve el contenido. */
+#pane-analisis .card .chart-info-row{isolation:isolate;z-index:7}
+#pane-analisis .card .chart-info-detail{
+  position:absolute!important;left:0!important;right:auto!important;top:auto!important;
+  bottom:calc(100% + 5px)!important;width:270px;max-width:min(270px,calc(100vw - 52px));
+  padding:10px 12px;background:#fff;color:#62666d;border:1px solid #E3E5E9;
+  border-radius:9px;box-shadow:0 9px 24px rgba(38,44,54,.12);
+  font-size:10px!important;font-weight:400!important;line-height:1.45!important;
+  z-index:8;white-space:normal;max-height:160px;overflow:auto;
+}
+#pane-analisis .card .chart-info-detail::before{content:'';position:absolute;left:10px;bottom:-5px;width:8px;height:8px;background:white;border-right:1px solid #E3E5E9;border-bottom:1px solid #E3E5E9;transform:rotate(45deg)}
+#pane-analisis .help-floating-host{position:relative}
+#pane-analisis .help-floating-host>.chart-info-floating{
+  position:absolute;bottom:13px;left:17px;z-index:9;
+  border:0;display:flex;align-items:center;min-height:22px;width:auto;padding:0;margin:0;
+}
+#pane-analisis .funnel-combined-card .chart-info-floating .chart-info-detail,
+#pane-analisis .coverage-card .chart-info-floating .chart-info-detail{bottom:calc(100% + 8px)!important}
+#pane-analisis .help-floating-host .chart-info-floating .chart-info-trigger{width:22px;height:22px}
+@media(max-width:900px){#pane-analisis .card .chart-info-detail{max-width:min(260px,calc(100vw - 50px));font-size:10px!important}}
+
+/* Excel-style filter headers ONLY in the final student table. */
+#pane-analisis .student-detail-scroll{max-height:450px;overflow:auto;position:relative;scrollbar-width:thin}
+#pane-analisis .excel-detail-table thead th{
+  position:sticky;top:0;z-index:4;background:var(--red);padding:0;
+  border-right:1px solid rgba(255,255,255,.23);white-space:nowrap;
+}
+#pane-analisis .excel-detail-table thead th:last-child{padding:12px 13px}
+#pane-analisis .excel-detail-table .detail-column-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+  width:100%;min-height:43px;border:0;background:transparent;
+  color:#fff;font:inherit;font-weight:600;font-size:11px;text-align:left;
+  padding:11px 12px;white-space:nowrap;transition:background .15s ease;
+}
+#pane-analisis .excel-detail-table .detail-column-btn:hover,
+#pane-analisis .excel-detail-table .detail-column-btn:focus-visible,
+#pane-analisis .excel-detail-table .detail-column-btn[aria-expanded='true']{background:rgba(82,0,23,.12)}
+#pane-analisis .excel-detail-table .detail-column-btn:focus-visible{outline:2px solid white;outline-offset:-3px}
+#pane-analisis .detail-filter-glyph{font-size:15px;font-weight:400;opacity:.79;line-height:1;flex:none}
+#pane-analisis .detail-column-btn.is-filtered .detail-filter-glyph{opacity:1;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#pane-analisis .excel-detail-table td{font-weight:400}
+#pane-analisis .detail-table-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#pane-analisis .detail-reset-filters{background:white;border:1px solid #DADCE0;color:#70747C;font-size:10px;font-weight:500;padding:7px 10px;border-radius:7px;white-space:nowrap}
+#pane-analisis .detail-reset-filters:hover:not(:disabled){background:#FFF3F6;border-color:#EFC5D0;color:#A90C38}
+#pane-analisis .detail-reset-filters:disabled{opacity:.45;cursor:default}
+
+.detail-filter-popover[hidden]{display:none!important}
+.detail-filter-popover{
+ position:fixed;z-index:1000;width:277px;max-width:calc(100vw - 24px);
+ background:white;border:1px solid #D8DADE;border-radius:10px;
+ box-shadow:0 12px 32px rgba(30,34,40,.19);padding:11px 12px 10px;
+ color:#30333A;font:12px Inter,'Segoe UI',Arial,sans-serif;
+}
+.detail-menu-title{font-weight:600;font-size:12px;margin-bottom:7px}
+.detail-menu-sort{display:grid;gap:1px;border-bottom:1px solid #EDEEF0;padding-bottom:6px;margin-bottom:8px}
+.detail-menu-sort button{border:0;background:white;padding:6px 5px;text-align:left;color:#555B65;font-size:11px;border-radius:5px}
+.detail-menu-sort button:hover,.detail-menu-sort button:focus-visible{background:#F5F5F6;color:#252525}
+.detail-menu-sort button span{display:inline-flex;width:15px;color:#777}
+.detail-menu-searchrow input{width:100%;height:32px;padding:0 9px;border:1px solid #DADDE2;border-radius:6px;background:white;font-size:11px;color:#30333A}
+.detail-menu-all{display:flex;align-items:center;gap:7px;margin-top:10px;padding-bottom:8px;border-bottom:1px solid #F0F0F0;font-size:11px;color:#555}
+.detail-filter-popover input[type=checkbox]{accent-color:#FF0E49;width:13px;height:13px;margin:0;flex:none}
+.detail-menu-values{max-height:168px;min-height:40px;overflow:auto;margin:6px 0;display:grid;align-content:start;gap:2px;scrollbar-width:thin}
+.detail-menu-values label{display:flex;align-items:flex-start;gap:7px;padding:6px 5px;border-radius:5px;cursor:pointer;line-height:1.25;font-size:11px;color:#43464B;overflow-wrap:anywhere}
+.detail-menu-values label:hover{background:#FFF3F7}
+.detail-menu-values label input{margin-top:1px!important}
+.detail-menu-values .no-choices{font-size:11px;color:#92969D;padding:12px 6px}
+.detail-menu-actions{display:flex;justify-content:space-between;gap:9px;border-top:1px solid #EEEEF0;padding-top:9px}
+.detail-menu-actions button{min-height:31px;font-size:11px;padding:7px 12px;border-radius:7px}
+.detail-menu-clear{background:#fff;border:1px solid #E0E0E0;color:#63666A}
+.detail-menu-clear:hover{background:#F5F5F5}
+.detail-menu-apply{border:1px solid #FF0E49;background:#FF0E49;color:white;font-weight:600}
+.detail-menu-apply:hover{background:#E20E42}
+
+/* V48 — cuatro ajustes visuales y funcionales acordados; tamaños de tarjetas y SVG intactos. */
+/* Leyenda circular: selector real (.legend-text), no el antiguo .legend-label. */
+#pane-analisis .compact-top-three .legend-btn .legend-text{
+  font-size:10px!important;line-height:1.23!important;font-weight:400!important;
+}
+#pane-analisis .compact-top-three .legend-btn .legend-n{
+  font-size:10px!important;font-weight:600!important;
+}
+/* Mantener también la altura original de la primera fila tras reducir la tipografía. */
+@media(min-width:1261px){
+ #pane-analisis .compact-top-three .legend-btn:nth-child(-n+2){min-height:65.39px}
+}
+@media(min-width:1261px) and (max-width:1292px){
+ #pane-analisis .compact-top-three .legend-btn:nth-child(-n+2){min-height:82.19px}
+}
+@media(max-width:1260px){
+ #pane-analisis .compact-top-three .ranking-card{min-height:407px}
+ #pane-analisis .compact-bottom-three>.card:last-child{min-height:407px}
+}
+/* Descripciones informativas cortas, sin barras de desplazamiento. */
+#pane-analisis .card .chart-info-detail{
+  width:260px;max-width:min(260px,calc(100vw - 52px));
+  max-height:none!important;overflow:visible!important;
+  font-size:10px!important;line-height:1.35!important;
+  padding:8px 10px!important;
+}
+#pane-analisis .kpi-info-tooltip{font-size:10px;line-height:1.45;padding:10px 12px;width:min(305px,calc(100vw - 38px))}
+/* La lista de escuelas ocupa el mismo espacio de antes; si hay más escuelas, se desplaza por dentro. */
+#pane-analisis .compact-top-three .ranking-card>.card-body{min-height:0}
+#pane-analisis .compact-top-three .ranking-card .ranking-list{
+  flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;scrollbar-color:#d1d4da transparent;padding-right:4px;
+}
+#pane-analisis .compact-top-three .ranking-card .ranking-value b{font-size:10px}
+#pane-analisis .compact-top-three .ranking-card .ranking-value small{font-size:9px}
+/* Todas las tablas: márgenes exteriores internos al recuadro, encabezado rojo continuo. */
+#dashboardArea .card>.table-scroll{
+  margin-left:14px;margin-right:14px;margin-bottom:14px;width:auto;
+  border-radius:8px;scrollbar-width:thin;
+}
+#dashboardArea .card>.table-scroll table{border-collapse:collapse;border-spacing:0;width:100%}
+#dashboardArea .card>.table-scroll table thead th{
+  background:var(--red);background-clip:padding-box;
+  border-right:1px solid rgba(255,255,255,.2);
+}
+#dashboardArea .card>.table-scroll table thead th:last-child{border-right:0}
+/* La altura disponible se dedica a las tablas de carreras y cursos; el encabezado es fijo. */
+#pane-analisis .compact-bottom-three>.card>.table-scroll{
+  flex:1 1 0;height:0;min-height:0;max-height:none!important;
+  overflow:auto;margin-top:0;
+}
+#pane-analisis .compact-bottom-three>.card>.table-scroll thead th{
+  position:sticky;top:0;z-index:2;background:var(--red)
+}
+
+/* V49 — exclusivamente Gestión operativa de Retención. El análisis conserva íntegro su diseño V48. */
+.ops-access-overlay[hidden],#opsFilterPopover[hidden]{display:none!important}
+.ops-access-overlay{position:fixed;inset:0;z-index:1400;background:rgba(27,30,38,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.ops-access-panel{position:relative;background:#fff;border-radius:16px;box-shadow:0 26px 80px rgba(0,0,0,.2);padding:35px;width:min(418px,95vw);color:#282A30}
+.ops-access-close{position:absolute;right:15px;top:13px;border:0;background:transparent;color:#93979f;font-size:25px;cursor:pointer;width:32px;height:32px}
+.ops-lock-icon{display:grid;place-items:center;width:43px;height:43px;background:#FFF2F5;border:1px solid #FFE1E9;border-radius:12px;color:#FF0E49;margin-bottom:17px}
+.ops-access-eyebrow{font-size:9px;color:#FF0E49;font-weight:700;letter-spacing:1.7px;margin-bottom:7px}
+.ops-access-panel h2{margin:0 0 8px;font-size:23px;font-weight:600;letter-spacing:-.35px}
+.ops-access-panel p{font-size:12px;line-height:1.55;color:#747980;margin:0 0 23px}
+.ops-access-panel label{font-size:11px;font-weight:600;display:block;margin:0 0 8px;color:#525760}
+.ops-access-panel input{width:100%;height:43px;border:1px solid #D9DDE2;border-radius:8px;padding:0 12px;background:white;outline:none;font:13px inherit}
+.ops-access-panel input:focus{border-color:#FF0E49;box-shadow:0 0 0 3px #FF0E4915}
+.ops-access-panel .ops-access-error{color:#CF1042;font-size:11px;min-height:18px;margin:6px 0 9px}
+.ops-access-submit{background:#FF0E49;color:white;font:600 12px inherit;border:0;border-radius:9px;width:100%;height:43px;cursor:pointer}
+.ops-access-submit:hover{background:#E00B40}
+.ops-access-panel .ops-access-disclaimer{margin:19px 0 0;border-top:1px solid #EFF0F1;padding-top:13px;font-size:10px;color:#9A9DA3;line-height:1.5}
+#pane-operativa .ops-work-head{align-items:center;gap:14px;flex-wrap:wrap}
+#pane-operativa .ops-table-container{margin:0 14px}
+#pane-operativa .ops-table-scroll{max-height:520px;overflow:auto;border-radius:8px;scrollbar-width:thin;position:relative;border:1px solid #E8EAED}
+#pane-operativa .ops-excel-table{border-collapse:separate;border-spacing:0;min-width:1850px;width:100%;font-size:11px}
+#pane-operativa .ops-excel-table thead th{background:#FF0E49;position:sticky;top:0;z-index:6;padding:0;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap;vertical-align:middle}
+#pane-operativa .ops-excel-table thead th:last-child{border-right:0;padding:12px 14px}
+#pane-operativa .ops-excel-table th:first-child{position:sticky;left:0;z-index:9;background:#FF0E49}
+#pane-operativa .ops-excel-table tbody td:first-child{position:sticky;left:0;z-index:3;background:#fff;box-shadow:1px 0 0 #E5E5E5}
+#pane-operativa .ops-excel-table tbody tr:hover td:first-child{background:#FCF7F8}
+#pane-operativa .ops-excel-table td{padding:12px 13px;font-size:11px;font-weight:400;vertical-align:middle;border-bottom:1px solid #ECEDEF;color:#333A43}
+#pane-operativa .ops-excel-table td:nth-child(2){text-align:left}
+#pane-operativa .ops-excel-table td:nth-child(3),#pane-operativa .ops-excel-table td:nth-child(4){white-space:nowrap}
+#pane-operativa .ops-excel-table td:nth-child(3){font-variant-numeric:tabular-nums}
+#pane-operativa .ops-excel-table .ops-column-btn{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:45px;padding:10px 13px;background:transparent;border:0;color:#fff;font-size:11px;font-family:inherit;font-weight:600;text-align:left;white-space:nowrap;cursor:pointer}
+#pane-operativa .ops-excel-table .ops-column-btn:hover,#pane-operativa .ops-excel-table .ops-column-btn:focus-visible,#pane-operativa .ops-excel-table .ops-column-btn[aria-expanded="true"]{background:rgba(65,0,18,.14)}
+#pane-operativa .ops-excel-table .ops-filter-glyph{font-size:16px;font-weight:400;line-height:1;color:white;opacity:.8}
+#pane-operativa .ops-excel-table .ops-column-btn.is-filtered .ops-filter-glyph{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#pane-operativa .ops-excel-table .ops-action{display:flex;gap:5px;white-space:nowrap}
+#pane-operativa .ops-excel-table .ops-email{color:#575F6D;font-size:11px}
+#pane-operativa .ops-excel-table .under{font-size:10px;font-weight:400}
+#pane-operativa .ops-table-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin:0 14px;padding:12px 0 9px;border-top:0;color:#8B8F95}
+#pane-operativa .ops-clear-filters{background:#fff;border:1px solid #DADCE0;color:#70747C;font-size:10px;font-weight:500;padding:7px 10px;border-radius:7px;cursor:pointer}
+#pane-operativa .ops-clear-filters:disabled{opacity:.45;cursor:default}
+#pane-operativa .ops-contact-notice{margin:0 14px 14px;font-size:10px;color:#94979C;line-height:1.4}
+@media(max-width:700px){.ops-access-panel{padding:28px 22px}#pane-operativa .ops-work-head{align-items:flex-start}#pane-operativa .ops-tools{width:100%;justify-content:flex-start}}
+
+/* V50 — contacto operativo y vinculación externa a Microsoft Forms de Retención. */
+#pane-operativa .ops-forms-setup-btn{font-size:11px;font-weight:600;white-space:nowrap}
+#pane-operativa .ops-contact-inline{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#pane-operativa .ops-contact-inline .ops-email{font-size:inherit}
+#pane-operativa .ops-copy-contact{border:1px solid #e5e6e8;background:#fff;color:#79808a;border-radius:6px;cursor:pointer;min-width:23px;height:23px;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+#pane-operativa .ops-copy-contact:hover,#pane-operativa .ops-copy-contact:focus-visible{background:#fff0f4;border-color:#ffb8ca;color:#e50943}
+.ops-forms-intro{font-size:12px;color:#5e6570;line-height:1.65;margin-bottom:17px}
+.ops-form-contact-summary{padding:14px 16px;background:#fafafa;border:1px solid #e8e9eb;border-radius:11px;display:grid;gap:8px;margin-bottom:17px}
+.ops-form-contact-summary>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#626972}
+.ops-form-contact-summary strong{font-size:13px;color:#252525}
+.ops-forms-link-field label{font-weight:600}
+.ops-forms-link-field input{font-size:13px;width:100%;max-width:100%;border:1px solid #dddfe3;border-radius:9px;padding:12px;margin-top:7px}
+.ops-forms-link-field input:focus{outline:2px solid #ff8ba7;outline-offset:1px}
+.ops-forms-help{font-size:11px;line-height:1.5;color:#85898f;margin:9px 0}
+.ops-forms-error{font-size:11px;color:#d4003b;margin:6px 0 0}
+
+/* V53 · Contactos operativos: texto visible y copiable al hacer clic. */
+#pane-operativa .ops-contact-value{position:relative;display:inline-block;max-width:none;min-width:max-content;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#333A43;font:inherit;font-weight:400;text-align:left;white-space:nowrap;cursor:copy}
+#pane-operativa .ops-contact-value.ops-email{color:#575F6D}
+#pane-operativa .ops-contact-value:hover{text-decoration:underline;text-decoration-color:#c6a4ae;text-underline-offset:3px}
+#pane-operativa .ops-contact-value[data-copy-state]::after{content:attr(data-copy-state);position:absolute;left:0;bottom:calc(100% + 5px);z-index:10;display:block;white-space:nowrap;background:#363b43;color:#fff;padding:5px 8px;border-radius:5px;font-size:10px;line-height:1.1;pointer-events:none}
+#pane-operativa .ops-excel-table td:nth-child(3),#pane-operativa .ops-excel-table th:nth-child(3){min-width:145px;white-space:nowrap}
+</style>
+</head>
+<body class="is-home">
+<section aria-labelledby="homeTitle" class="home-screen" id="homeScreen">
+<div class="home-inner">
+<div class="home-brand">SEGUIMIENTO ACADÉMICO</div>
+<h1 class="home-title" id="homeTitle">Diagnóstico y seguimiento de Retención</h1>
+<p class="home-lead">Selecciona el apartado al que deseas ingresar.</p>
+<div aria-label="Seleccionar apartado del dashboard" class="home-options" role="group">
+<button aria-label="Ingresar a Análisis y diagnóstico" class="home-option" data-home-target="analisis" type="button">
+<span aria-hidden="true" class="home-option-icon"><svg viewbox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M7 16v-4M12 16V8M17 16v-6"></path></svg></span>
+<span class="home-option-title">Análisis y diagnóstico</span>
+<span class="home-option-desc">Indicadores, motivos de inasistencia y seguimiento académico</span>
+</button>
+<button aria-label="Ingresar a Gestión operativa de Retención" class="home-option" data-home-target="operativa" type="button">
+<span aria-hidden="true" class="home-option-icon"><svg viewbox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0"></path><rect height="7" rx="2" width="4" x="2" y="13"></rect><rect height="7" rx="2" width="4" x="18" y="13"></rect><path d="M20 20a4 4 0 0 1-4 3h-3"></path></svg></span>
+<span class="home-option-title">Gestión operativa de Retención</span>
+<span class="home-option-desc">Estudiantes por llamar, fichas y registro de gestiones</span>
+</button>
+</div>
+</div>
+<div class="home-bottom">VERSIÓN DEMO · DATOS SIMULADOS</div>
+</section>
+<div class="app-shell" hidden="" id="dashboardArea">
+<div class="sticky">
+<header class="shell masthead">
+<div><button aria-label="Volver a la pantalla de inicio" class="back-home" id="backHome" type="button">← Volver al inicio</button><div class="brandline">SEGUIMIENTO ACADÉMICO</div><h1>Diagnóstico y seguimiento de Retención</h1></div>
+<div class="meta"><div><b>Periodo:</b> 2026-II</div><div><span class="demo-pill">VERSIÓN DEMO · DATOS SIMULADOS</span></div></div>
+</header>
+<div class="filter-ribbon"><div class="shell filter-row">
+<div class="field"><label for="fUnit">Escuela</label><select id="fUnit"><option value="">Todas las escuelas</option></select></div>
+<div class="field"><label for="fCareer">Carrera</label><select id="fCareer"><option value="">Todas las carreras</option></select></div>
+<div class="field"><label for="fCampus">Campus</label><select id="fCampus"><option value="">Todos los campus</option></select></div>
+<div class="field"><label for="fShift">Turno</label><select id="fShift"><option value="">Todos los turnos</option></select></div>
+<div class="field"><label for="fCampaign">Campaña</label><select id="fCampaign"><option value="">Todas las campañas</option></select></div>
+<div class="field"><label for="fSearch">Buscar estudiante</label><input id="fSearch" placeholder="Nombre o código" type="search"/></div>
+<div class="field filter-clear"><button class="button-red" id="clearFilters" type="button">Limpiar filtros</button></div>
+</div></div>
+</div>
+<main class="shell">
+<div class="notice"><strong>DEMO</strong><span>Todos los estudiantes, teléfonos, respuestas y gestiones mostrados son ficticios. Esta versión funciona sin internet ni conexiones a Forms o SharePoint. Los cambios realizados aquí son solo una simulación local y se pierden al recargar.</span></div>
+<section class="tabpane" id="pane-analisis">
+<div class="kpi-heading"><div class="section-label">Indicadores de acompañamiento</div><div class="kpi-help" id="kpiHelp"><button aria-describedby="kpiInfoTooltip" aria-expanded="false" aria-label="Información sobre los indicadores de respuesta y contacto" class="kpi-info-button" id="kpiInfoButton" type="button">i</button><div class="kpi-info-tooltip" id="kpiInfoTooltip" role="tooltip">Forms y contacto pueden incluir al mismo estudiante. La gráfica circular separa los grupos sin duplicarlos.</div></div></div>
+<div class="kpis">
+<div class="kpi"><div class="kpi-label">Estudiantes alertados</div><div class="kpi-num" id="kAlertas">0</div><div class="kpi-sub">Total de estudiantes únicos</div></div>
+<div class="kpi"><div class="kpi-label">Respondieron el formulario de alerta</div><div class="kpi-num" id="kForms">0</div><div class="kpi-sub" id="sForms">0% de alertados</div></div>
+<div class="kpi"><div class="kpi-label">Conversaron con Retención</div><div class="kpi-num" id="kContacts">0</div><div class="kpi-sub" id="sContacts">0% de alertados</div></div>
+<div class="kpi"><div class="kpi-label">Sin respuesta ni contacto</div><div class="kpi-num" id="kNeither">0</div><div class="kpi-sub" id="sNeither">0% de alertados</div></div>
+</div><div aria-label="Resumen de alertas, avance de contacto y respuesta al formulario por escuela" class="analytics-grid compact-top-three"><section class="card chart-pair-card"><div class="card-head head-under"><div><h2>Respuesta por canal de acompañamiento</h2><div class="head-meta-line"><p>Clasificación exclusiva por estudiante</p><span class="count" id="donutCount">0 estudiantes</span></div></div></div><div class="card-body"><div class="donut-layout"><div aria-label="Distribución de respuestas y llamadas" class="donut-visual"><svg aria-label="Porcentajes por canal de acompañamiento" class="donut-svg" id="channelRing" role="img" viewbox="0 0 340 300"></svg><div class="donut-center"><strong id="ringNum">0</strong><span>estudiantes<br/> alertados</span></div></div><div class="legend" id="channelLegend"></div></div><div class="chart-info-row"><button aria-controls="channelChartInfo" aria-expanded="false" aria-label="Información sobre los canales de acompañamiento" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="channelChartInfo">Cada estudiante aparece en un solo grupo. Pulsa una categoría para filtrar.</div></div></div></section><section class="card story-dual-card story-dual-funnel funnel-combined-card help-floating-host">
+<div class="card-head head-under"><div><h2>Embudo de contacto</h2><div class="head-meta-line"><p>Avance de Retención por estudiante único</p><span class="count">3 etapas</span></div></div></div>
+<div class="card-body funnel-combined-body">
+<div class="funnel-combined-visual">
+<div aria-label="Etapas de contacto: alertados, llamados y conversación efectiva" class="simple-funnel" role="group">
+<div aria-label="Estudiantes alertados: 126, equivalente al 100 por ciento" class="simple-stage simple-all" id="funnelAllBar" role="img" style="width:82%" tabindex="0">
+<span class="simple-stage-label">Alertados</span><strong id="funnelAll">126</strong><span id="funnelAllPct">100 %</span>
+</div>
+<div aria-label="Estudiantes llamados: 112, equivalente al 88,9 por ciento" class="simple-stage simple-called" id="funnelCalledBar" role="img" style="width:72.9%" tabindex="0">
+<span class="simple-stage-label">Llamados</span><strong id="funnelCalled">112</strong><span id="funnelCalledPct">88,9 %</span>
+</div>
+<div aria-label="Estudiantes que conversaron: 84, equivalente al 66,7 por ciento" class="simple-stage simple-spoke" id="funnelSpokeBar" role="img" style="width:54.7%" tabindex="0">
+<span class="simple-stage-label">Conversaron</span><strong id="funnelSpoke">84</strong><span id="funnelSpokePct">66,7 %</span>
+</div>
+</div>
+
+</div>
+<div aria-label="Indicadores complementarios del diagnóstico" class="funnel-combined-metrics">
+<div class="funnel-mini-metric">
+<div class="funnel-mini-heading">Respondieron el Forms</div>
+<div class="funnel-mini-value"><strong id="storyFormsValue">55</strong><span id="storyFormsPercent">43,7 %</span></div>
+<div class="funnel-mini-caption"><b id="storyFormsOnly">22</b> solo Forms</div>
+</div>
+<div class="funnel-mini-metric">
+<div class="funnel-mini-heading">Con necesidad de apoyo</div>
+<div class="funnel-mini-value"><strong id="storyNeedsValue">—</strong><span id="storyNeedsPercent">—</span></div>
+<div class="funnel-mini-caption">Estudiantes únicos · ambos formularios</div>
+</div>
+<div class="funnel-mini-metric funnel-mini-pending">
+<div class="funnel-mini-heading">Derivados a un área</div>
+<div class="funnel-mini-status">Pendiente</div>
+<div class="funnel-mini-caption">Registro aún no implementado</div>
+</div>
+</div>
+</div>
+<div class="chart-info-row chart-info-floating"><button aria-controls="funnelChartInfo" aria-expanded="false" aria-label="Información sobre este gráfico" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="funnelChartInfo">Etapas: alertados → llamados → conversaron. Porcentajes sobre alertados.</div></div></section><section class="card chart-pair-card ranking-card">
+<div class="card-head head-under"><div><h2>Respuesta al formulario de alerta por escuela</h2><div class="head-meta-line"><p>Porcentaje de alertados que respondieron</p><span class="count" id="schoolResponseTotal">0 escuelas</span></div></div></div>
+<div class="card-body">
+<div aria-label="Porcentaje de estudiantes alertados que respondieron el formulario por escuela" class="ranking-list" id="careerRankingBars"></div>
+<div class="chart-info-row"><button aria-controls="careerRankingInfo" aria-expanded="false" aria-label="Información sobre la respuesta al formulario de alerta por escuela" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="careerRankingInfo">% de alertados de cada escuela que respondieron el formulario enviado por correo.</div></div>
+</div>
+</section></div><div aria-label="Evolución de cobertura y principales motivos de inasistencia" class="analytics-grid compact-mid-row"><section class="card coverage-card help-floating-host"><div class="card-head head-under"><div><h2>Evolución porcentual de cobertura y efectividad</h2><div class="head-meta-line"><p>Avance del acompañamiento por estudiante único</p><span class="count" id="coverageTotal">0 estudiantes</span></div></div></div><div class="card-body">
+<div class="trend-wrap trend-rate-wrap">
+<svg aria-label="Cobertura de llamadas y efectividad de contacto, en porcentaje, del 2 al 12 de noviembre" id="trendSvg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 520 185"></svg>
+<div aria-live="polite" class="trend-tip" hidden="" id="trendTooltip" role="status"></div>
+</div>
+<div class="trend-labels"><span>2 nov.</span><span>4 nov.</span><span>6 nov.</span><span>9 nov.</span><span>12 nov.</span></div>
+<div class="coverage-legend"><span class="item"><span aria-hidden="true" class="swatch"></span>Cobertura de llamadas</span><span class="item"><span aria-hidden="true" class="swatch effective"></span>Efectividad de contacto</span></div>
+</div><div class="chart-info-row chart-info-floating"><button aria-controls="trendChartInfo" aria-expanded="false" aria-label="Información sobre este gráfico" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="trendChartInfo">Cobertura: llamados / alertados. Efectividad: conversaron / llamados. Datos acumulados.</div></div></section><section class="card chart-pair-card needs-pair-card"><div class="card-head head-under"><div><h2>Necesidades de apoyo</h2><div class="head-meta-line"><p>Apoyo requerido por los estudiantes</p><span class="count" id="needsCount">0 menciones</span></div></div></div><div class="card-body"><div class="bars motive-bars need-bars" id="needBars"></div><div class="chart-info-row"><button aria-controls="needsChartInfo" aria-expanded="false" aria-label="Información sobre necesidades de apoyo" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="needsChartInfo">% de menciones de apoyo. Un estudiante puede señalar varias necesidades.</div></div></div></section></div><div aria-label="Necesidades y detalle de carreras y cursos" class="analytics-grid compact-bottom-three"><section class="card chart-pair-card"><div class="card-head head-under"><div><h2>Principales motivos de inasistencia</h2><div class="head-meta-line"><p>Diagnóstico consolidado · estudiante único</p><span class="count" id="motivosCount">0 diagnosticados</span></div></div></div><div class="card-body"><div class="bars motive-bars" id="motiveBars"></div><div class="chart-info-row"><button aria-controls="motiveChartInfo" aria-expanded="false" aria-label="Información sobre los motivos de inasistencia" class="chart-info-trigger" type="button">i</button><div class="chart-info-detail" id="motiveChartInfo">% de diagnosticados. Si existen dos formularios, se usa el diagnóstico más reciente.</div></div></div></section><section class="card"><div class="card-head head-under"><div><h2>Carreras con estudiantes en alerta</h2><div class="head-meta-line"><p>Conteo de estudiantes únicos por carrera</p><span class="count" id="careerCount">0 carreras</span></div></div></div><div class="table-scroll" style="max-height:310px"><table class="compact-summary-table"><colgroup><col style="width:76%"/><col style="width:24%"/></colgroup><thead><tr><th>Carrera</th><th class="center">Cantidad</th></tr></thead><tbody id="careerRows"></tbody></table></div></section><section class="card"><div class="card-head head-under"><div><h2>Cursos con estudiantes en alerta</h2><div class="head-meta-line"><p>Conteo de estudiantes únicos por curso</p><span class="count" id="courseCount">0 cursos</span></div></div></div><div class="table-scroll" style="max-height:310px"><table class="compact-summary-table"><colgroup><col style="width:76%"/><col style="width:24%"/></colgroup><thead><tr><th>Curso</th><th class="center">Cantidad</th></tr></thead><tbody id="courseRows"></tbody></table></div></section></div>
+<!-- V41 · Storytelling asimétrico: tres columnas base, seis gráficos, sin bloques vacíos. -->
+<section class="card" style="margin-bottom:17px"><div class="card-head head-under"><div><h2>Seguimiento por unidad académica</h2><div class="head-meta-line"><p>Estudiantes alertados y resultados del acompañamiento</p><span class="count" id="unitCount">0 unidades</span></div></div></div><div class="table-scroll"><table class="academic-units-table"><colgroup><col style="width:23%"/><col style="width:12%"/><col style="width:15%"/><col style="width:18%"/><col style="width:18%"/><col style="width:14%"/></colgroup><thead><tr><th>Unidad</th><th class="center">Alertados</th><th class="center">Respondieron Forms</th><th class="center">Conversaron con Retención</th><th class="center">Sin respuesta ni contacto</th><th class="center">Cobertura por algún canal</th></tr></thead><tbody id="unitRows"></tbody></table></div></section>
+<section class="card"><div class="card-head head-under"><div><h2>Detalle de estudiantes</h2><div class="head-meta-line"><p>Diagnóstico único por estudiante, con estado del acompañamiento</p><span class="count" id="analisisCount">0 estudiantes</span></div></div></div><div class="table-scroll student-detail-scroll" id="studentDetailScroll"><table class="excel-detail-table" id="studentDetailsTable" style="min-width:1280px"><thead><tr><th data-column="name"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Estudiante en la tabla" class="detail-column-btn" data-detail-filter="name" type="button"><span class="detail-column-label">Estudiante</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="id"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Código en la tabla" class="detail-column-btn" data-detail-filter="id" type="button"><span class="detail-column-label">Código</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="unit"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Unidad en la tabla" class="detail-column-btn" data-detail-filter="unit" type="button"><span class="detail-column-label">Unidad</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="career"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Carrera en la tabla" class="detail-column-btn" data-detail-filter="career" type="button"><span class="detail-column-label">Carrera</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th class="center" data-column="form"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Forms en la tabla" class="detail-column-btn" data-detail-filter="form" type="button"><span class="detail-column-label">Forms</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="motive"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Motivo consolidado en la tabla" class="detail-column-btn" data-detail-filter="motive" type="button"><span class="detail-column-label">Motivo consolidado</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="needs"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Necesidad de apoyo en la tabla" class="detail-column-btn" data-detail-filter="needs" type="button"><span class="detail-column-label">Necesidad de apoyo</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th data-column="contact"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Filtrar Estado contacto en la tabla" class="detail-column-btn" data-detail-filter="contact" type="button"><span class="detail-column-label">Estado contacto</span><span aria-hidden="true" class="detail-filter-glyph">⌄</span></button></th><th class="center">Ficha</th></tr></thead><tbody id="diagnosticoRows"></tbody></table></div><div class="table-footer detail-table-footer"><span class="detail-footer-note">Las métricas usan estudiantes únicos. La bitácora conservará por separado cada respuesta y cada intento de llamada.</span><button class="detail-reset-filters" disabled="" id="detailClearAll" type="button">Limpiar filtros de tabla</button></div></section>
+</section>
+<section class="tabpane" hidden="" id="pane-operativa">
+<div class="section-label">Trabajo diario del equipo de Retención</div>
+<div class="ops-summary">
+<div class="kpi"><div class="kpi-label">Pendientes de primera llamada</div><div class="kpi-num" id="opPending">0</div></div>
+<div class="kpi"><div class="kpi-label">Llamados sin contacto</div><div class="kpi-num" id="opMissed">0</div></div>
+<div class="kpi"><div class="kpi-label">Conversaron con Retención</div><div class="kpi-num" id="opReached">0</div></div>
+<div class="kpi"><div class="kpi-label">Gestiones registradas</div><div class="kpi-num" id="opAttempts">0</div></div>
+</div>
+<section class="card ops-work-card" style="margin-bottom:17px">
+  <div class="card-head ops-work-head"><div><h2>Bandeja operativa de estudiantes</h2><p>Teléfono, correo y registro de llamadas con nombre y código prellenados en Forms</p></div>
+    <div class="ops-tools"><select aria-label="Filtrar por estado" id="fState"><option value="">Todos los estados</option><option value="pending">Pendiente de llamar</option><option value="missed">Llamado sin contacto</option><option value="contacted">Contactado</option></select><button class="button-outline" id="exportCsv" type="button">Exportar CSV (demo)</button></div>
+  </div>
+  <div class="ops-table-container"><div class="table-scroll ops-table-scroll" id="opsTableScroll">
+    <table class="ops-table ops-excel-table" id="opsStudentTable"><thead><tr>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="name" aria-haspopup="dialog" aria-expanded="false">Estudiante <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="id" aria-haspopup="dialog" aria-expanded="false">Código <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="phone" aria-haspopup="dialog" aria-expanded="false">Teléfono <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="mail" aria-haspopup="dialog" aria-expanded="false">Correo electrónico <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="unit" aria-haspopup="dialog" aria-expanded="false">Escuela <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="career" aria-haspopup="dialog" aria-expanded="false">Carrera <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="form" aria-haspopup="dialog" aria-expanded="false">Forms alerta <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="motive" aria-haspopup="dialog" aria-expanded="false">Motivo informado <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="last" aria-haspopup="dialog" aria-expanded="false">Última gestión <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="status" aria-haspopup="dialog" aria-expanded="false">Estado <span class="ops-filter-glyph">⌄</span></button></th>
+      <th><button type="button" class="ops-column-btn" data-ops-filter="next" aria-haspopup="dialog" aria-expanded="false">Próxima llamada <span class="ops-filter-glyph">⌄</span></button></th>
+      <th>Acción</th>
+    </tr></thead><tbody id="opsRows"></tbody></table>
+  </div></div>
+  <div class="table-footer ops-table-foot"><span id="opsTableStatus">126 estudiantes en la bandeja · Datos de contacto ficticios.</span><button type="button" class="ops-clear-filters" id="opsClearAll">Limpiar filtros de tabla</button></div>
+  <div class="ops-contact-notice">Teléfonos y correos <strong>ficticios</strong>. Usa el ícono de copia junto a cada contacto. El resultado de cada llamada se registra en Forms de Retención, no en este HTML.</div>
+</section>
+<section class="card"><div class="card-head"><div><h2>Cómo usar esta vista</h2><p>Flujo de trabajo previsto para el equipo</p></div><span class="count">Uso interno</span></div><div class="card-body"><div class="stat-strip"><div class="stat-tile"><div class="key">01 · Consultar</div><div style="font-weight:780;line-height:1.55">Revisar Forms y necesidades declaradas antes de llamar.</div></div><div class="stat-tile"><div class="key">02 · Contactar</div><div style="font-weight:780;line-height:1.55">Realizar la llamada aunque el estudiante no haya respondido Forms.</div></div><div class="stat-tile"><div class="key">03 · Registrar</div><div style="font-weight:780;line-height:1.55">Guardar resultado, diagnóstico y próximas gestiones en Forms RETENCIÓN.</div></div></div><p class="toolbar-note" style="margin-top:14px">El ingreso con clave de esta demostración restringe la navegación visual, pero no protege los datos incluidos en un HTML. Antes del despliegue se requiere autenticación institucional y permisos por rol en el servidor.</p></div></section>
+</section>
+<div class="footer">SISE · Seguimiento académico · Prototipo V50 · Datos ficticios</div>
+</main>
+</div><!-- /dashboardArea -->
+<div aria-hidden="true" class="overlay" id="overlay" role="presentation">
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal" role="dialog"><div class="modal-head"><div><h2 id="modalTitle">Ficha del estudiante</h2><p id="modalSubtitle"></p></div><button aria-label="Cerrar ventana" class="close" id="closeModal" type="button">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div>
+</div>
+<!-- V49: acceso demostrativo exclusivo a Gestión operativa de Retención. -->
+<div class="ops-access-overlay" id="opsAccessOverlay" role="presentation" hidden>
+  <div class="ops-access-panel" role="dialog" aria-modal="true" aria-labelledby="opsAccessTitle" aria-describedby="opsAccessDesc">
+    <button type="button" class="ops-access-close" id="opsAccessClose" aria-label="Cerrar acceso">×</button>
+    <div class="ops-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+    <div class="ops-access-eyebrow">ACCESO RESTRINGIDO</div>
+    <h2 id="opsAccessTitle">Equipo de Retención</h2>
+    <p id="opsAccessDesc">Ingresa la contraseña de demostración para abrir la bandeja operativa.</p>
+    <form id="opsAccessForm" autocomplete="off"><label for="opsAccessPass">Contraseña</label><input type="password" id="opsAccessPass" autocomplete="new-password" required placeholder="Introduce la contraseña"/><p class="ops-access-error" id="opsAccessError" aria-live="polite"></p><button type="submit" class="ops-access-submit">Ingresar al apartado</button></form>
+    <div class="ops-access-disclaimer">Maqueta con datos ficticios. Esta clave no sustituye la autenticación institucional ni protege el contenido del archivo HTML.</div>
+  </div>
+</div>
+<div aria-label="Filtro de columna de la bandeja" aria-modal="false" class="detail-filter-popover" hidden id="opsFilterPopover" role="dialog">
+  <div class="detail-menu-title" id="opsMenuTitle">Filtrar columna</div>
+  <div class="detail-menu-sort"><button data-ops-sort="asc" type="button">↑ Ordenar A → Z</button><button data-ops-sort="desc" type="button">↓ Ordenar Z → A</button></div>
+  <div class="detail-menu-searchrow"><input id="opsMenuSearch" type="search" autocomplete="off" placeholder="Buscar un valor..." aria-label="Buscar valores"/></div>
+  <label class="detail-menu-all"><input id="opsMenuAll" type="checkbox"/> Seleccionar todos los visibles</label>
+  <div class="detail-menu-values" id="opsMenuValues" role="group" aria-label="Valores disponibles"></div>
+  <div class="detail-menu-actions"><button class="detail-menu-clear" id="opsMenuClear" type="button">Borrar filtro</button><button class="detail-menu-apply" id="opsMenuApply" type="button">Aplicar</button></div>
+</div>
+<div aria-label="Filtro de columna" aria-modal="false" class="detail-filter-popover" hidden="" id="detailFilterPopover" role="dialog">
+<div class="detail-menu-title" id="detailMenuTitle">Filtrar columna</div>
+<div class="detail-menu-sort">
+<button data-detail-sort="asc" type="button"><span aria-hidden="true">↑</span> Ordenar A → Z</button>
+<button data-detail-sort="desc" type="button"><span aria-hidden="true">↓</span> Ordenar Z → A</button>
+</div>
+<div class="detail-menu-searchrow"><input aria-label="Buscar valores de la columna" autocomplete="off" id="detailMenuSearch" placeholder="Buscar un valor..." type="search"/></div>
+<label class="detail-menu-all"><input id="detailMenuAll" type="checkbox"/> Seleccionar todos los visibles</label>
+<div aria-label="Valores disponibles" class="detail-menu-values" id="detailMenuValues" role="group"></div>
+<div class="detail-menu-actions">
+<button class="detail-menu-clear" id="detailMenuClear" type="button">Borrar filtro</button>
+<button class="detail-menu-apply" id="detailMenuApply" type="button">Aplicar</button>
+</div>
+</div><script>
+'use strict';
+// Datos 100% ficticios, creados exclusivamente para validar el diseño y la lógica visual.
+const UNIT_CAREERS={
+ 'GESTIÓN Y NEGOCIOS':['Administración de Empresas','Gestión de Negocios','Logística'],
+ 'BANCA Y CONTABILIDAD':['Contabilidad','Administración Bancaria'],
+ 'PUBLICIDAD':['Marketing','Publicidad'],
+ 'DISEÑO':['Diseño Gráfico','Diseño de Interiores'],
+ 'TECNOLOGÍAS DE LA INFORMACIÓN':['Desarrollo de Software','Redes y Seguridad'],
+ 'SALUD':['Enfermería Técnica','Farmacia'],
+ 'HOTELERÍA Y ARTE CULINARIO':['Gastronomía','Administración Hotelera'],
+ 'TRANSVERSAL':['Formación Transversal'],
+ 'EXTENSIÓN':['Educación Continua']
+};
+const firstNames=['Valeria','Sebastián','Camila','Diego','Mariana','Andrés','Lucía','Renato','Daniela','Alejandro','Sofía','Joaquín','Paola','Bruno','Carolina','Luis','Natalia','Mateo','Rocío','Emilio','Fernanda','Gabriel','Cecilia','Nicolás','Andrea','Cristian','Elena','Javier','Silvia','Martín'];
+const lastNames=['Rojas','Salazar','Flores','Vargas','Gómez','Castillo','Mendoza','Romero','Reyes','Torres','Paredes','Cruz','Quispe','Pérez','Chávez','Mejía','Huamán','Navarro','Espinoza','Valdez','Sánchez','León','Aguilar','Cárdenas','Vega','Campos','Medina','Ortiz','Cabrera','Acosta'];
+const MOTIVES=['Motivos laborales','Problemas de salud o bienestar personal','Dificultades económicas','Situaciones familiares o personales','Problemas de acceso a las plataformas virtuales','Mi horario de clases no es compatible','Tengo dificultad para llegar a la sede','Dificultades académicas','Desmotivación o falta de interés','Otro'];
+const NEEDS=['Apoyo académico para ponerme al día','Orientación sobre pagos o facilidades económicas','Ayuda para acceder a Canvas o clases virtuales','Acompañamiento de Bienestar Estudiantil','Orientación sobre horarios y organización del tiempo','Comunicarme con mi director de escuela','Por ahora no necesito apoyo','Otro'];
+
+// V53: respuestas de demostración para los campos abiertos incorporados en Forms.
+const RETURN_CONDITION_EXAMPLES={
+ 'Motivos laborales':'Necesito compatibilizar mis turnos de trabajo con las clases.',
+ 'Problemas de salud o bienestar personal':'Necesito recuperarme para retomar las sesiones.',
+ 'Dificultades económicas':'Necesito orientación sobre alternativas de pago.',
+ 'Situaciones familiares o personales':'Necesito organizar mis responsabilidades familiares.',
+ 'Problemas de acceso a las plataformas virtuales':'Necesito recuperar el acceso a las plataformas.',
+ 'Mi horario de clases no es compatible':'Necesito encontrar un horario compatible con mis actividades.',
+ 'Tengo dificultad para llegar a la sede':'Necesito resolver mis dificultades para trasladarme a la sede.',
+ 'Dificultades académicas':'Necesito apoyo para ponerme al día con los temas pendientes.',
+ 'Desmotivación o falta de interés':'Necesito orientación para continuar con mis estudios.',
+ 'Otro':'Necesito conversar sobre mi situación para continuar asistiendo.'
+};
+const SUPPORT_DETAIL_EXAMPLES={
+ 'Apoyo académico para ponerme al día':'Solicito asesoría para recuperar contenidos y tareas pendientes.',
+ 'Orientación sobre pagos o facilidades económicas':'Necesito información sobre pagos y facilidades económicas.',
+ 'Ayuda para acceder a Canvas o clases virtuales':'Necesito ayuda para ingresar a Canvas.',
+ 'Acompañamiento de Bienestar Estudiantil':'Solicito acompañamiento de Bienestar Estudiantil.',
+ 'Orientación sobre horarios y organización del tiempo':'Solicito orientación para organizar mis horarios.',
+ 'Comunicarme con mi director de escuela':'Solicito comunicarme con mi director de escuela.',
+ 'Por ahora no necesito apoyo':'',
+ 'Otro':'Necesito un tipo de apoyo adicional para continuar asistiendo.'
+};
+const COURSE_BY_UNIT={
+ 'GESTIÓN Y NEGOCIOS':['Fundamentos de Administración','Gestión de Proyectos','Gestión Comercial'],
+ 'BANCA Y CONTABILIDAD':['Contabilidad General','Operaciones Financieras','Análisis Contable'],
+ 'PUBLICIDAD':['Marketing Digital','Diseño de Campañas','Estrategia Publicitaria'],
+ 'DISEÑO':['Identidad Visual','Diseño Editorial','Fundamentos del Diseño'],
+ 'TECNOLOGÍAS DE LA INFORMACIÓN':['Programación I','Bases de Datos','Redes y Ciberseguridad'],
+ 'SALUD':['Bioseguridad','Atención Integral del Paciente','Fundamentos de Salud'],
+ 'HOTELERÍA Y ARTE CULINARIO':['Cocina Peruana','Gestión Hotelera','Técnicas Culinarias'],
+ 'TRANSVERSAL':['Taller de Informática','Técnicas de Comunicación','Metodologías Ágiles'],
+ 'EXTENSIÓN':['Especialista en Power BI','Asistente de Gerencia','Diseño Web']
+};
+const CAMPUSES=['Lima Centro','San Juan de Lurigancho','Independencia','Ate','Surco'];
+const CAMPAIGNS=['Semana 3','Semana 5','Semana 8','Semana 9'];
+const COLORS=['#FF0E49','#ec8aa4','#697181','#d9dce1'];
+const groupLabels=['Respondió Forms y conversó con Retención','Respondió solo Forms','Conversó solo con Retención','Sin respuesta ni contacto'];
+const $=id=>document.getElementById(id);
+const norm=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rnd(seed){let t=seed+0x6D2B79F5;return ()=>{t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+const rand=rnd(20261112);const pick=a=>a[Math.floor(rand()*a.length)];
+function sampleDate(i){return '2026-11-'+String(2+(i%9)).padStart(2,'0');}
+function makeData(){
+ const rows=[];const units=Object.keys(UNIT_CAREERS);
+ for(let i=0;i<126;i++){
+  const unit=units[i%units.length];const careers=UNIT_CAREERS[unit];const career=careers[Math.floor(i/9)%careers.length];
+  const name=firstNames[i%firstNames.length]+' '+lastNames[(i*7+Math.floor(i/30))%lastNames.length]+' '+lastNames[(i*11+9)%lastNames.length];
+  const group=i%12<3?0:i%12<5?1:i%12<10?2:3;
+  const hasForm=group===0||group===1;const contacted=group===0||group===2;
+  const campaign=CAMPAIGNS[(i*5+Math.floor(i/9))%CAMPAIGNS.length];const base=1+Math.floor(rand()*3);const bank=COURSE_BY_UNIT[unit];const courses=[bank[i%3],...(i%3===0?[bank[(i+1)%3]]:[])];
+  const form=hasForm?{at:sampleDate(i),motive:pick(MOTIVES),needs:[pick(NEEDS)],attend:pick(['Sí','No','Aún no lo sé']),wantContact:pick(['Sí, me gustaría recibir orientación','No, por el momento']),hour:pick(['Mañana (8:00 a. m. – 12:00 p. m.)','Tarde (12:00 p. m. – 6:00 p. m.)','Noche (después de las 6:00 p. m.)'])}:null;
+  if(form){form.returnCondition=RETURN_CONDITION_EXAMPLES[form.motive]||'';form.supportDetail=SUPPORT_DETAIL_EXAMPLES[form.needs[0]]||'';}
+  const calls=[];
+  const missedCount=contacted?Math.floor(rand()*3):(group===1?Math.floor(rand()*2):Math.floor(rand()*3));
+  const bad=['Atendió, pero solicitó llamar en otro momento','Atendió, pero no quiso brindar información','No contestó','Celular apagado o fuera de servicio','Número incorrecto o inexistente'];
+  for(let n=0;n<missedCount;n++) calls.push({at:sampleDate(i+n+2),outcome:pick(bad),motive:null,needs:[],guidance:'',next:sampleDate(i+n+4),notes:'Intento sin contacto efectivo (demo).'});
+  if(contacted) calls.push({at:sampleDate(i+5),outcome:'Contacto efectivo: se conversó con el estudiante',motive:(!form||i%7===0)?pick(MOTIVES):form.motive,needs:form&&i%9!==0?[...form.needs]:[pick(NEEDS)],guidance:'Orientación sobre asistencia y continuidad académica',next:i%4===0?sampleDate(i+7):'',notes:'Se brindó orientación (demo).'});
+  if(contacted){const last=calls[calls.length-1];last.supportDetail=SUPPORT_DETAIL_EXAMPLES[last.needs[0]]||'';}
+  // Demo únicamente: fecha de alerta anterior o igual a la primera llamada simulada.
+  const firstCallDay=calls.length?[...calls].map(c=>c.at).sort()[0]:null;
+  const demoLagDays=[0,1,2,3,4,5,7,1,2][i%9];
+  const alertAt=firstCallDay?new Date(Date.parse(firstCallDay+'T12:00:00Z')-demoLagDays*86400000).toISOString().slice(0,10):sampleDate(i);
+  rows.push({id:String(10001001+i),name,unit,career,campus:CAMPUSES[i%CAMPUSES.length],shift:['Mañana','Tarde','Noche'][i%3],campaign,courses,phone:'900 000 '+String(100+i).padStart(3,'0'),mail:'estudiante.'+String(i+1).padStart(3,'0')+'@ejemplo.invalid',absences:base,form,calls,alertAt});
+ }
+ return rows;
+}
+const students=makeData();
+const state={tab:'analisis',channel:'',motive:'',need:'',unit:'',career:'',campus:'',shift:'',campaign:'',query:'',opState:''};
+const fixedCodes={both:0,form:1,call:2,none:3};
+function formAnswered(s){return !!s.form}
+function contacted(s){return s.calls.some(c=>c.outcome==='Contacto efectivo: se conversó con el estudiante')}
+function group(s){const f=formAnswered(s),c=contacted(s);return f&&c?0:f?1:c?2:3}
+function status(s){return contacted(s)?'contacted':s.calls.length?'missed':'pending'}
+function lastCall(s){return s.calls.length?s.calls[s.calls.length-1]:null}
+function diagnosed(s){const c=s.calls.filter(x=>x.outcome==='Contacto efectivo: se conversó con el estudiante'&&x.motive).at(-1);return c&&(!s.form||c.at>=s.form.at)?{motive:c.motive,needs:c.needs,supportDetail:c.supportDetail||'',source:'Retención'}:s.form?{motive:s.form.motive,needs:s.form.needs,supportDetail:s.form.supportDetail||'',source:'Estudiante'}:{motive:'Sin diagnóstico',needs:[],supportDetail:'',source:'—'}}
+function filtered({includeChartSelections=true}={}){return students.filter(s=>(!state.unit||s.unit===state.unit)&&(!state.career||s.career===state.career)&&(!state.campus||s.campus===state.campus)&&(!state.shift||s.shift===state.shift)&&(!state.campaign||s.campaign===state.campaign)&&(!state.query||norm(s.name+' '+s.id).includes(norm(state.query)))&&(!includeChartSelections||(!state.channel||group(s)===Number(state.channel))&&(!state.motive||diagnosed(s).motive===state.motive)&&(!state.need||diagnosed(s).needs.includes(state.need))&&(!analyticDelaySelected||delayBand(s)===analyticDelaySelected)))}
+function pct(n,d){return d?Math.round(n*100/d)+'%':'0%'}
+function labelState(s){return status(s)==='contacted'?'Contactado':status(s)==='missed'?'Llamado sin contacto':'Pendiente de llamar'}
+function chipState(s){return '<span class="chip '+(status(s)==='contacted'?'yes':status(s)==='missed'?'wait':'dim')+'">'+esc(labelState(s))+'</span>'}
+/* V45: presentación de nombres de escuelas; conserva los valores originales para los filtros. */
+function formatSchool(name){
+ const lowerWords=new Set(['de','del','la','las','los','el','y','e','en','para','por','al']);
+ return String(name||'').toLocaleLowerCase('es-PE').split(/(\s+)/).map((part,i)=>{
+   if(!part.trim())return part;
+   if(i>0 && lowerWords.has(part))return part;
+   return part.replace(/(^|[-(])([a-záéíóúüñ])/g,(_,sep,ch)=>sep+ch.toLocaleUpperCase('es-PE'));
+ }).join('');
+}
+function optionItems(id,arr,placeholder,preserve=true){const el=$(id),prev=el.value;el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+arr.map(x=>'<option value="'+esc(x)+'">'+esc(id==='fUnit'?formatSchool(x):x)+'</option>').join('');if(preserve&&arr.includes(prev))el.value=prev;}
+function initOptions(){optionItems('fUnit',[...new Set(students.map(s=>s.unit))].sort((a,b)=>a.localeCompare(b,'es')),'Todas las escuelas');optionItems('fCampus',[...new Set(students.map(s=>s.campus))].sort(),'Todos los campus');optionItems('fShift',['Mañana','Tarde','Noche'],'Todos los turnos');optionItems('fCampaign',CAMPAIGNS,'Todas las campañas');refreshCareers();}
+function refreshCareers(){let rs=students.filter(s=>!state.unit||s.unit===state.unit);let options=[...new Set(rs.map(s=>s.career))].sort((a,b)=>a.localeCompare(b,'es'));optionItems('fCareer',options,'Todas las carreras');if(!options.includes(state.career))state.career='';}
+function setText(id,v){$(id).textContent=String(v)}
+function dataCount(s,f){return s.filter(f).length}
+function paintKpis(rs){let total=rs.length,f=dataCount(rs,formAnswered),c=dataCount(rs,contacted),none=dataCount(rs,s=>group(s)===3);setText('kAlertas',total);setText('kForms',f);setText('sForms',pct(f,total)+' de alertados');setText('kContacts',c);setText('sContacts',pct(c,total)+' de alertados');setText('kNeither',none);setText('sNeither',pct(none,total)+' de alertados');const pending=dataCount(rs,s=>s.calls.length===0),missed=dataCount(rs,s=>s.calls.length>0&&!contacted(s)),attempted=total-pending;
+ // Un seguimiento se cuenta una vez por estudiante, si su última gestión dejó una fecha de próxima llamada.
+ const scheduled=dataCount(rs,s=>!!lastCall(s)?.next);
+  setText('coverageTotal',total+' estudiantes');
+ // Indicadores complementarios (no son etapas del embudo telefónico).
+ setText('storyFormsValue',f);
+ setText('storyFormsPercent',fmtPercent(total?100*f/total:0));
+ setText('storyFormsOnly',dataCount(rs,s=>formAnswered(s)&&!contacted(s)));
+ const needStudents=dataCount(rs,s=>diagnosed(s).needs.some(n=>n&&n!=='Por ahora no necesito apoyo'));
+ setText('storyNeedsValue',needStudents);
+ setText('storyNeedsPercent',fmtPercent(total?100*needStudents/total:0));
+ // Embudo: cada etapa es un subconjunto de la anterior; total es el mismo universo filtrado.
+ for(const [label,num] of [['All',total],['Called',attempted],['Spoke',c]]){
+   setText('funnel'+label,num);
+   const funnelPct=total?(100*num/total):0;
+   setText('funnel'+label+'Pct',funnelPct.toLocaleString('es-PE',{maximumFractionDigits:1})+' %');
+   const funnelVisualPct=(funnelPct*0.82).toFixed(2)+'%';
+   $('funnel'+label+'Bar').style.width=funnelVisualPct;
+   $('funnel'+label+'Bar').setAttribute('aria-label',`${label==='All'?'Estudiantes alertados':label==='Called'?'Estudiantes llamados':'Estudiantes que conversaron'}: ${num}, equivalente al ${funnelPct.toLocaleString('es-PE',{maximumFractionDigits:1})} por ciento`);
+ }
+}
+function fmtPercent(v){return Number(v).toLocaleString('es-PE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';}
+function circlePoint(cx,cy,r,degrees){const a=(degrees-90)*Math.PI/180;return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)};}
+function donutArc(cx,cy,rOuter,rInner,start,end){
+ const a=circlePoint(cx,cy,rOuter,start), b=circlePoint(cx,cy,rOuter,end), c=circlePoint(cx,cy,rInner,end), d=circlePoint(cx,cy,rInner,start);
+ const large=end-start>180?1:0;
+ return 'M '+a.x.toFixed(2)+' '+a.y.toFixed(2)+' A '+rOuter+' '+rOuter+' 0 '+large+' 1 '+b.x.toFixed(2)+' '+b.y.toFixed(2)+' L '+c.x.toFixed(2)+' '+c.y.toFixed(2)+' A '+rInner+' '+rInner+' 0 '+large+' 0 '+d.x.toFixed(2)+' '+d.y.toFixed(2)+' Z';
+}
+function renderDonut(rs){
+ const vals=[0,0,0,0];rs.forEach(s=>vals[group(s)]++);
+ const total=rs.length, svg=$('channelRing');
+ const cx=170,cy=145,outer=93,inner=55;
+ let start=0, wedges='', labels=[];
+ for(let i=0;i<vals.length;i++){
+   const portion=total?vals[i]/total:0;
+   if(!portion)continue;
+   // Evitamos que el sector de 100 % produzca un arco SVG degenerado.
+   const span=portion===1?359.999:portion*360;
+   const end=start+span;
+   wedges+='<path d="'+donutArc(cx,cy,outer,inner,start,end)+'" fill="'+COLORS[i]+'" class="donut-segment'+(String(i)===state.channel?' active':'')+'" data-group="'+i+'" tabindex="0" role="button" aria-label="'+esc(groupLabels[i])+': '+vals[i]+' estudiantes, '+fmtPercent(portion*100)+'"><title>'+esc(groupLabels[i])+': '+vals[i]+' estudiantes, '+fmtPercent(portion*100)+'</title></path>';
+   const angle=start+span/2;
+   const from=circlePoint(cx,cy,outer+1,angle);
+   const bend=circlePoint(cx,cy,outer+19,angle);
+   const side=bend.x>=cx?'right':'left';
+   labels.push({i,from,bend,side,y:bend.y,text:fmtPercent(portion*100)});
+   start+=portion*360;
+ }
+ // Repartimos las etiquetas por lado para reducir solapamientos cuando cambian los filtros.
+ for(const side of ['left','right']){
+   const set=labels.filter(x=>x.side===side).sort((a,b)=>a.y-b.y);
+   set.forEach((x,i)=>{x.y=Math.max(22,Math.min(278,x.y));if(i&&x.y<set[i-1].y+25)x.y=set[i-1].y+25;});
+   if(set.length&&set[set.length-1].y>278){const offset=set[set.length-1].y-278;set.forEach(x=>x.y-=offset);}
+ }
+ const labelSvg=labels.map(x=>{
+   const isRight=x.side==='right',toX=isRight?282:58,textX=isRight?287:53;
+   return '<g class="donut-callout"><path d="M '+x.from.x.toFixed(2)+' '+x.from.y.toFixed(2)+' L '+x.bend.x.toFixed(2)+' '+x.y.toFixed(2)+' L '+toX+' '+x.y.toFixed(2)+'"/><text x="'+textX+'" y="'+(x.y+4).toFixed(2)+'" text-anchor="'+(isRight?'start':'end')+'">'+x.text+'</text></g>';
+ }).join('');
+ svg.innerHTML=(total?wedges:'<circle cx="'+cx+'" cy="'+cy+'" r="'+((outer+inner)/2)+'" fill="none" stroke="#e5e7e9" stroke-width="'+(outer-inner)+'"/>')+labelSvg;
+ setText('ringNum',total);setText('donutCount',total+' estudiantes');
+ $('channelLegend').innerHTML=vals.map((v,i)=>'<button type="button" class="legend-btn '+(String(i)===state.channel?'selected':'')+'" data-group="'+i+'" aria-pressed="'+(String(i)===state.channel)+'"><span class="legend-dot" style="background:'+COLORS[i]+'"></span><span class="legend-text">'+esc(groupLabels[i])+'</span><span class="legend-n">'+v+'</span></button>').join('');
+}
+function ranking(rs,key){const map=new Map();rs.forEach(s=>{const dx=diagnosed(s);for(const v of key==='motive'?[dx.motive]:dx.needs){if(!v||v==='Sin diagnóstico')continue;map.set(v,(map.get(v)||0)+1);}});return [...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}
+function renderBars(id,rs,key){
+ // Motivos: % de estudiantes diagnosticados; necesidades: % del total de menciones.
+ // Una misma necesidad cuenta una sola vez por estudiante, aunque puede tener varias distintas.
+ const ranked=ranking(rs,key);
+ const list=ranked.slice(0,key==='motive'?MOTIVES.length:NEEDS.length);
+ const max=Math.max(1,...list.map(x=>x[1]));
+ const diagnosedCount=rs.filter(s=>diagnosed(s).motive!=='Sin diagnóstico').length;
+ const totalMentions=ranked.reduce((sum,[,n])=>sum+n,0);
+ const denom=key==='motive'?diagnosedCount:totalMentions;
+ setText(key==='motive'?'motivosCount':'needsCount',key==='motive'?diagnosedCount+' diagnosticados':totalMentions+' menciones');
+ $(id).innerHTML=list.length?list.map(([name,n])=>{
+  const show=fmtPercent(100*n/Math.max(1,denom));
+  const fillClass=key==='need'?'bar-fill soft':'bar-fill';
+  return '<button type="button" class="bar-row '+(state[key]===name?'selected':'')+'" data-'+key+'="'+esc(name)+'" title="'+esc(name)+': '+show+'"><span class="bar-head"><span class="bar-name">'+esc(name)+'</span></span><span class="bar-graphic"><span class="bar-track"><span class="'+fillClass+'" style="width:'+(100*n/max)+'%"></span></span><span class="bar-n">'+show+'</span></span></button>';
+ }).join(''):'<div class="empty">No hay diagnósticos con estos filtros.</div>';
+}
+function drawTrend(rs){
+ const dates=['2026-11-02','2026-11-04','2026-11-06','2026-11-09','2026-11-12'];
+ const dateLabels=['2 nov.','4 nov.','6 nov.','9 nov.','12 nov.'];
+ // Conteos acumulados por estudiante único: varias llamadas no duplican estudiantes.
+ const called=dates.map(d=>rs.filter(s=>s.calls.some(c=>c.at<=d)).length);
+ const spoke=dates.map(d=>rs.filter(s=>s.calls.some(c=>c.at<=d&&c.outcome==='Contacto efectivo: se conversó con el estudiante')).length);
+ const base=rs.length;
+ const coverage=called.map(n=>base?100*n/base:0);
+ const effectiveness=called.map((n,i)=>n?100*spoke[i]/n:0);
+ const W=520,H=185,pl=43,pr=70,pt=13,pb=16;
+ const px=i=>pl+i*(W-pl-pr)/(dates.length-1);
+ const py=v=>pt+(100-v)*(H-pt-pb)/100;
+ const safe=x=>Number(x).toFixed(2);
+ // Straight diagonal segments connect consecutive measurements (no curves or steps).
+ const straightPath=values=>values.map((v,i)=>(i===0?'M ':' L ')+safe(px(i))+' '+safe(py(v))).join('');
+ let grid='';
+ for(let i=0;i<=4;i++){
+   const v=i*25,y=py(v);
+   grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+safe(y)+'" y2="'+safe(y)+'" stroke="#eaedf1" stroke-width="0.9"/>'+ 
+     '<text x="'+(pl-9)+'" y="'+safe(y+3.5)+'" font-size="10" fill="#87909c" text-anchor="end">'+v+' %</text>';
+ }
+ const marks=(values,color)=>values.map((v,i)=>'<circle cx="'+safe(px(i))+'" cy="'+safe(py(v))+'" r="3.3" fill="white" stroke="'+color+'" stroke-width="2"/>').join('');
+ const areaPath=straightPath(effectiveness)+' L '+safe(px(dates.length-1))+' '+safe(H-pb)+' L '+safe(px(0))+' '+safe(H-pb)+' Z';
+ const endpoint=(value,color)=>{
+   const y=py(value),x=W-pr+9;
+   return '<rect x="'+safe(x)+'" y="'+safe(y-10)+'" width="58" height="20" rx="5" fill="'+color+'"/>'+ 
+     '<text x="'+safe(x+29)+'" y="'+safe(y+3.8)+'" font-size="11.8" font-weight="700" fill="#fff" text-anchor="middle">'+fmtPercent(value)+'</text>';
+ };
+ // Each transparent column covers the full graph height, making hover easy.
+ const zoneWidth=(W-pl-pr)/(dates.length-1);
+ const zones=dates.map((d,i)=>{
+   const x=Math.max(pl,px(i)-zoneWidth/2),right=Math.min(W-pr,px(i)+zoneWidth/2);
+   const hint=dateLabels[i]+': cobertura '+fmtPercent(coverage[i])+' ('+called[i]+' de '+base+'); efectividad '+fmtPercent(effectiveness[i])+' ('+spoke[i]+' de '+called[i]+')';
+   return '<rect class="trend-hit-zone" data-trend-index="'+i+'" x="'+safe(x)+'" y="'+pt+'" width="'+safe(right-x)+'" height="'+(H-pt-pb)+'" fill="transparent" tabindex="0" role="img" aria-label="'+hint+'"/>';
+ }).join('');
+ const svg=$('trendSvg');
+ svg.innerHTML='<defs><linearGradient id="softTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF0E49" stop-opacity="0.085"/><stop offset="100%" stop-color="#FF0E49" stop-opacity="0.008"/></linearGradient></defs>'+grid+
+   '<path d="'+areaPath+'" fill="url(#softTrendFill)"/>'+ 
+   '<path d="'+straightPath(coverage)+'" fill="none" stroke="#697181" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>'+ 
+   '<path d="'+straightPath(effectiveness)+'" fill="none" stroke="#FF0E49" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>'+ 
+   marks(coverage,'#697181')+marks(effectiveness,'#FF0E49')+
+   endpoint(coverage[coverage.length-1],'#697181')+endpoint(effectiveness[effectiveness.length-1],'#FF0E49')+zones;
+ const tooltip=$('trendTooltip');
+ const wrap=svg.parentElement;
+ tooltip.hidden=true;
+ function show(i){
+   tooltip.innerHTML='<div class="trend-tip-date">'+dateLabels[i]+'</div>'+
+    '<div class="trend-tip-row"><span>Cobertura de llamadas</span><strong>'+fmtPercent(coverage[i])+'</strong></div>'+
+    '<div class="trend-tip-detail">'+called[i]+' de '+base+' estudiantes alertados</div>'+
+    '<div class="trend-tip-row effective"><span>Efectividad de contacto</span><strong>'+fmtPercent(effectiveness[i])+'</strong></div>'+
+    '<div class="trend-tip-detail">'+spoke[i]+' de '+called[i]+' estudiantes llamados</div>';
+   tooltip.hidden=false;
+   const half=103;
+   const x=(px(i)/W)*wrap.clientWidth;
+   tooltip.style.left=Math.max(Math.min(x,wrap.clientWidth-half-5),Math.min(half+5,wrap.clientWidth/2))+'px';
+ }
+ svg.querySelectorAll('[data-trend-index]').forEach(zone=>{
+   const i=Number(zone.getAttribute('data-trend-index'));
+   zone.addEventListener('mouseenter',()=>show(i));
+   zone.addEventListener('focus',()=>show(i));
+   zone.addEventListener('mouseleave',()=>tooltip.hidden=true);
+   zone.addEventListener('blur',()=>tooltip.hidden=true);
+ });
+}
+
+/* V48 — Participación voluntaria en formulario de alerta, por escuela.
+   Denominador: estudiantes únicos alertados de ESA escuela.
+   Numerador: estudiantes de esa escuela que contestaron el Forms del estudiante.
+   Un Forms registrado por Retención no incrementa esta cantidad. */
+function renderCareerRanking(rs){
+ const byUnit=new Map();
+ for(const student of rs){
+   if(!byUnit.has(student.unit))byUnit.set(student.unit,{total:0,forms:0});
+   const x=byUnit.get(student.unit);
+   x.total++;
+   if(formAnswered(student))x.forms++;
+ }
+ const schools=[...byUnit.entries()].sort((a,b)=>
+    (a[1].forms/a[1].total)-(b[1].forms/b[1].total)||
+    formatSchool(a[0]).localeCompare(formatSchool(b[0]),'es'));
+ setText('schoolResponseTotal',schools.length+' '+(schools.length===1?'escuela':'escuelas'));
+ $('careerRankingBars').innerHTML=schools.length?schools.map(([unit,{total,forms}])=>{
+   const rate=total?100*forms/total:0;
+   const active=state.unit===unit;
+   const label=formatSchool(unit);
+   const hint=label+': '+forms+' de '+total+' estudiantes alertados respondieron el formulario ('+fmtPercent(rate)+').';
+   return '<button type="button" class="ranking-row '+(active?'is-selected':'')+'" data-ranking-unit="'+esc(unit)+'" title="'+esc(hint)+'" aria-label="'+esc(hint)+'">'+
+      '<span class="ranking-label" title="'+esc(label)+'">'+esc(label)+'</span>'+
+      '<span class="ranking-bar-shell"><span class="ranking-bar" style="width:'+rate.toFixed(2)+'%"></span></span>'+
+      '<span class="ranking-value"><b>'+forms+' / '+total+'</b><small>'+fmtPercent(rate)+'</small></span></button>';
+ }).join(''):'<div class="insight-empty">No hay estudiantes para esta selección.</div>';
+}
+function courseCareerTables(rs){
+ const careers=new Map(),courses=new Map();
+ for(const s of rs){careers.set(s.career,(careers.get(s.career)||0)+1);for(const c of new Set(s.courses))courses.set(c,(courses.get(c)||0)+1);}
+ const sorted=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'));
+ function fill(id,arr){$(id).innerHTML=arr.length?arr.map(([k,v])=>'<tr><td class="student">'+esc(k)+'</td><td class="num">'+v+'</td></tr>').join(''):'<tr><td colspan="2" class="empty">Sin datos para estos filtros.</td></tr>';}
+ setText('careerCount',careers.size+' carreras');setText('courseCount',courses.size+' cursos');fill('careerRows',sorted(careers));fill('courseRows',sorted(courses));
+}
+function unitTable(rs){const units=[...new Set(rs.map(s=>s.unit))].sort();setText('unitCount',units.length+' unidades');$('unitRows').innerHTML=units.length?units.map(u=>{const rows=rs.filter(s=>s.unit===u),f=dataCount(rows,formAnswered),c=dataCount(rows,contacted),neither=dataCount(rows,s=>group(s)===3);return '<tr><td class="student">'+esc(formatSchool(u))+'</td><td class="num">'+rows.length+'</td><td class="num">'+f+'</td><td class="num">'+c+'</td><td class="num">'+neither+'</td><td class="num">'+pct(rows.length-neither,rows.length)+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No existen unidades para la selección actual.</td></tr>'}
+/* V47: Excel-like filtering only for the final student table (never changes the charts). */
+const detailFields=[
+ {key:'name',label:'Estudiante'}, {key:'id',label:'Código'},
+ {key:'unit',label:'Unidad'}, {key:'career',label:'Carrera'},
+ {key:'form',label:'Forms'},
+ {key:'motive',label:'Motivo consolidado'}, {key:'needs',label:'Necesidad de apoyo'},
+ {key:'contact',label:'Estado contacto'}
+];
+const detailFilters=new Map();
+let detailSort={key:'name',dir:'asc'};
+let detailSource=[];
+let detailOpenField=null;
+let detailDraft=new Set();
+let detailOptions=[];
+let detailSearchText='';
+let detailTrigger=null;
+function detailValue(s,key){
+ const d=(key==='motive'||key==='needs')?diagnosed(s):null;
+ switch(key){
+  case 'name':return s.name;
+  case 'id':return String(s.id);
+  case 'unit':return formatSchool(s.unit);
+  case 'career':return s.career;
+  case 'form':return s.form?'Sí':'No';
+  case 'motive':return d.motive;
+  case 'needs':return d.needs.join(', ')||'—';
+  case 'contact':return labelState(s);
+  default:return '';
+ }
+}
+function detailMatch(s,exceptField=null){
+ return Array.from(detailFilters.entries()).every(([field,selected])=>field===exceptField||selected.has(detailValue(s,field)));
+}
+function detailAvailable(field){
+ return [...new Set(detailSource.filter(s=>detailMatch(s,field)).map(s=>detailValue(s,field)))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true,sensitivity:'base'}));
+}
+function detailTableRefreshStatus(){
+ document.querySelectorAll('[data-detail-filter]').forEach(btn=>{
+  const active=detailFilters.has(btn.dataset.detailFilter);
+  btn.classList.toggle('is-filtered',active);
+  btn.title=active?'Filtro aplicado · clic para modificar':'Filtrar columna como en Excel';
+ });
+ $('detailClearAll').disabled=detailFilters.size===0;
+}
+function diagTable(rs){
+ detailSource=rs;
+ const rows=rs.filter(s=>detailMatch(s)).sort((a,b)=>{
+  const va=detailValue(a,detailSort.key),vb=detailValue(b,detailSort.key);
+  const order=va.localeCompare(vb,'es',{numeric:true,sensitivity:'base'});
+  return (detailSort.dir==='desc'?-order:order)||a.name.localeCompare(b.name,'es');
+ });
+ setText('analisisCount',detailFilters.size?rows.length+' de '+rs.length+' estudiantes':rows.length+' estudiantes');
+ $('diagnosticoRows').innerHTML=rows.length?rows.map(s=>{
+  const d=diagnosed(s);
+  return '<tr><td class="student">'+esc(s.name)+'</td><td>'+esc(s.id)+'</td><td>'+esc(formatSchool(s.unit))+'</td><td>'+esc(s.career)+'</td><td class="center">'+(s.form?'<span class="chip yes">Sí</span>':'<span class="chip dim">No</span>')+'</td><td>'+esc(d.motive)+'</td><td>'+esc(d.needs.join(', ')||'—')+'</td><td>'+chipState(s)+'</td><td class="center"><button class="link-button" type="button" data-profile="'+esc(s.id)+'">Ver ficha</button></td></tr>';
+ }).join(''):'<tr><td colspan="9" class="empty">No hay estudiantes con estos filtros. Puedes borrar un filtro desde el encabezado o usar «Limpiar filtros de tabla».</td></tr>';
+ detailTableRefreshStatus();
+}
+function detailClose(){
+ $('detailFilterPopover').hidden=true;
+ if(detailTrigger){detailTrigger.setAttribute('aria-expanded','false');detailTrigger=null;}
+ detailOpenField=null;
+}
+function detailPosition(){
+ if(!detailTrigger||$('detailFilterPopover').hidden)return;
+ const node=$('detailFilterPopover'),rect=detailTrigger.getBoundingClientRect();
+ const width=node.getBoundingClientRect().width||277;
+ const height=node.getBoundingClientRect().height||350;
+ const left=Math.max(12,Math.min(rect.left,innerWidth-width-12));
+ const top=(rect.bottom+6+height<innerHeight-8)?rect.bottom+6:Math.max(9,rect.top-height-6);
+ node.style.left=Math.round(left)+'px'; node.style.top=Math.round(top)+'px';
+}
+function detailChoices(){
+ const panel=$('detailMenuValues');
+ const shown=detailOptions.filter(v=>norm(v).includes(norm(detailSearchText)));
+ panel.innerHTML=shown.length?shown.map((v,i)=>'<label><input type="checkbox" data-choice-index="'+detailOptions.indexOf(v)+'" '+(detailDraft.has(v)?'checked':'')+'><span>'+esc(v)+'</span></label>').join(''):'<div class="no-choices">No hay coincidencias.</div>';
+ const all=$('detailMenuAll');
+ all.checked=shown.length>0&&shown.every(v=>detailDraft.has(v));
+ all.indeterminate=shown.some(v=>detailDraft.has(v))&&!all.checked;
+}
+function detailOpen(btn){
+ const field=btn.dataset.detailFilter;
+ if(detailOpenField===field){detailClose();return;}
+ detailClose();detailOpenField=field;detailTrigger=btn;
+ btn.setAttribute('aria-expanded','true');
+ detailOptions=detailAvailable(field);
+ detailDraft=detailFilters.has(field)?new Set(detailFilters.get(field)):new Set(detailOptions);
+ detailSearchText='';$('detailMenuSearch').value='';
+ $('detailMenuTitle').textContent='Filtrar: '+detailFields.find(x=>x.key===field).label;
+ $('detailFilterPopover').hidden=false;
+ detailChoices();detailPosition();$('detailMenuSearch').focus();
+}
+function detailApply(){
+ if(!detailOpenField)return;
+ const available=detailAvailable(detailOpenField);
+ const visibleSelected=available.filter(v=>detailDraft.has(v));
+ if(visibleSelected.length===available.length)detailFilters.delete(detailOpenField);
+ else detailFilters.set(detailOpenField,new Set(visibleSelected));
+ detailClose();diagTable(detailSource);
+}
+function detailReset(){
+ detailFilters.clear();detailSort={key:'name',dir:'asc'};detailClose();diagTable(detailSource);
+}
+
+/* V49: Excel-type filters isolated from analysis KPIs/charts and its Excel table. */
+const opsFields=[
+ {key:'name',label:'Estudiante'}, {key:'id',label:'Código'},
+ {key:'phone',label:'Teléfono'}, {key:'mail',label:'Correo electrónico'},
+ {key:'unit',label:'Escuela'}, {key:'career',label:'Carrera'},
+ {key:'form',label:'Forms alerta'}, {key:'motive',label:'Motivo informado'},
+ {key:'last',label:'Última gestión'}, {key:'status',label:'Estado'},
+ {key:'next',label:'Próxima llamada'}
+];
+const opsFilters=new Map();
+let opsSort={key:'',dir:'asc'},opsSource=[],opsOpenField=null,opsTrigger=null;
+let opsDraft=new Set(),opsOptions=[],opsSearch='';
+function opsValue(s,key){
+ const last=lastCall(s);
+ switch(key){
+  case 'name':return s.name;
+  case 'id':return s.id;
+  case 'phone':return s.phone;
+  case 'mail':return s.mail;
+  case 'unit':return formatSchool(s.unit);
+  case 'career':return s.career;
+  case 'form':return s.form?'Sí':'No';
+  case 'motive':return diagnosed(s).motive;
+  case 'last':return last?(last.outcome+' · '+last.at):'Sin gestión';
+  case 'status':return labelState(s);
+  case 'next':return last?.next||'—';
+ }
+ return '';
+}
+function opsMatch(s,except){return [...opsFilters].every(([field,allowed])=>field===except||allowed.has(opsValue(s,field)));}
+function opsAvailable(field){return [...new Set(opsSource.filter(s=>(!state.opState||status(s)===state.opState)&&opsMatch(s,field)).map(s=>opsValue(s,field)))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true,sensitivity:'base'}));}
+function opsFiltered(){
+ const rows=opsSource.filter(s=>(!state.opState||status(s)===state.opState)&&opsMatch(s));
+ if(!opsSort.key){const weight={pending:0,missed:1,contacted:2};return rows.sort((a,b)=>weight[status(a)]-weight[status(b)]||a.name.localeCompare(b.name,'es'));}
+ return rows.sort((a,b)=>{const z=opsValue(a,opsSort.key).localeCompare(opsValue(b,opsSort.key),'es',{numeric:true,sensitivity:'base'});return (opsSort.dir==='desc'?-z:z)||a.name.localeCompare(b.name,'es');});
+}
+function opsDraw(){
+ const rows=opsFiltered();
+ $('opsRows').innerHTML=rows.length?rows.map(s=>{
+  const d=diagnosed(s),last=lastCall(s);
+  return '<tr><td><span class="student">'+esc(s.name)+'</span></td>'+
+   '<td>'+esc(s.id)+'</td>'+
+   '<td><span class="ops-contact-inline"><button class="ops-contact-value" type="button" data-copy-student="'+esc(s.id)+'" data-copy-kind="phone" title="Clic para copiar el teléfono" aria-label="Copiar teléfono de '+esc(s.name)+'">'+esc(s.phone)+'</button></span></td>'+
+   '<td><span class="ops-contact-inline"><button class="ops-contact-value ops-email" type="button" data-copy-student="'+esc(s.id)+'" data-copy-kind="mail" title="Clic para copiar el correo electrónico" aria-label="Copiar correo de '+esc(s.name)+'">'+esc(s.mail)+'</button></span></td>'+
+   '<td>'+esc(formatSchool(s.unit))+'</td><td>'+esc(s.career)+'</td>'+
+   '<td>'+(s.form?'<span class="chip yes">Sí</span>':'<span class="chip dim">No</span>')+'</td>'+
+   '<td>'+esc(d.motive)+'</td><td>'+esc(last?last.outcome+' · '+last.at:'Sin gestión')+'</td>'+
+   '<td>'+chipState(s)+'</td><td>'+esc(last?.next||'—')+'</td>'+
+   '<td><div class="ops-action"><button type="button" class="link-button" data-profile="'+esc(s.id)+'">Ficha</button><button type="button" class="button-red" data-register="'+esc(s.id)+'">Registrar gestión</button></div></td></tr>';
+ }).join(''):'<tr><td colspan="12" class="empty">No hay estudiantes con estos filtros. Usa «Limpiar filtros de tabla» para restablecer la bandeja.</td></tr>';
+ const base=opsSource.filter(s=>!state.opState||status(s)===state.opState).length;
+ $('opsTableStatus').textContent=(opsFilters.size?rows.length+' de '+base:rows.length)+' estudiantes en la bandeja · Teléfonos y correos ficticios';
+ document.querySelectorAll('[data-ops-filter]').forEach(btn=>{const active=opsFilters.has(btn.dataset.opsFilter);btn.classList.toggle('is-filtered',active);btn.title=active?'Filtro aplicado: clic para modificar':'Filtrar columna como en Excel';});
+ $('opsClearAll').disabled=opsFilters.size===0&&!opsSort.key;
+}
+function opsTable(rs){
+ opsSource=rs;
+ setText('opPending',dataCount(rs,s=>status(s)==='pending'));
+ setText('opMissed',dataCount(rs,s=>status(s)==='missed'));
+ setText('opReached',dataCount(rs,s=>status(s)==='contacted'));
+ setText('opAttempts',rs.reduce((acc,s)=>acc+s.calls.length,0));
+ opsDraw();
+}
+function opsClose(){ $('opsFilterPopover').hidden=true; if(opsTrigger){opsTrigger.setAttribute('aria-expanded','false');opsTrigger=null;}opsOpenField=null;}
+function opsPosition(){
+ if(!opsTrigger||$('opsFilterPopover').hidden)return;
+ const rect=opsTrigger.getBoundingClientRect(),panel=$('opsFilterPopover');
+ const w=panel.getBoundingClientRect().width||277,h=panel.getBoundingClientRect().height||350;
+ const left=Math.max(12,Math.min(rect.left,innerWidth-w-12));
+ const top=(rect.bottom+6+h<innerHeight-8)?rect.bottom+6:Math.max(9,rect.top-h-6);
+ panel.style.left=Math.round(left)+'px';panel.style.top=Math.round(top)+'px';
+}
+function opsChoices(){
+ const shown=opsOptions.filter(v=>norm(v).includes(norm(opsSearch)));
+ $('opsMenuValues').innerHTML=shown.length?shown.map(v=>'<label><input type="checkbox" data-ops-index="'+opsOptions.indexOf(v)+'" '+(opsDraft.has(v)?'checked':'')+'><span>'+esc(v)+'</span></label>').join(''):'<div class="no-choices">No hay coincidencias.</div>';
+ const all=$('opsMenuAll');all.checked=shown.length>0&&shown.every(v=>opsDraft.has(v));all.indeterminate=shown.some(v=>opsDraft.has(v))&&!all.checked;
+}
+function opsOpen(btn){
+ const field=btn.dataset.opsFilter;if(opsOpenField===field){opsClose();return;}
+ opsClose();opsOpenField=field;opsTrigger=btn;btn.setAttribute('aria-expanded','true');
+ opsOptions=opsAvailable(field);opsDraft=opsFilters.has(field)?new Set(opsFilters.get(field)):new Set(opsOptions);
+ opsSearch='';$('opsMenuSearch').value='';$('opsMenuTitle').textContent='Filtrar: '+opsFields.find(f=>f.key===field).label;
+ $('opsFilterPopover').hidden=false;opsChoices();opsPosition();$('opsMenuSearch').focus();
+}
+function opsApply(){if(!opsOpenField)return;const available=opsAvailable(opsOpenField),chosen=available.filter(v=>opsDraft.has(v));if(chosen.length===available.length)opsFilters.delete(opsOpenField);else opsFilters.set(opsOpenField,new Set(chosen));opsClose();opsDraw();}
+function opsReset(){opsFilters.clear();opsSort={key:'',dir:'asc'};opsClose();opsDraw();}
+
+/* V38 — análisis de diagnóstico y oportunidad de contacto, con estudiantes únicos. */
+const insightShort={
+ 'Motivos laborales':'Laborales',
+ 'Problemas de salud o bienestar personal':'Salud',
+ 'Dificultades económicas':'Económicas',
+ 'Situaciones familiares o personales':'Personales',
+ 'Problemas de acceso a las plataformas virtuales':'Plataformas',
+ 'Mi horario de clases no es compatible':'Horarios',
+ 'Tengo dificultad para llegar a la sede':'Transporte',
+ 'Dificultades académicas':'Académicas',
+ 'Desmotivación o falta de interés':'Falta de interés',
+ 'Otro':'Otro'
+};
+function renderInsightHeat(rs){
+ const diagno=rs.filter(s=>diagnosed(s).motive!=='Sin diagnóstico');
+ const units=[...new Set(rs.map(s=>s.unit))].sort((a,b)=>a.localeCompare(b,'es'));
+ const motives=MOTIVES.map(m=>[m,diagno.filter(s=>diagnosed(s).motive===m).length]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).slice(0,5).map(x=>x[0]);
+ setText('insightHeatTotal',units.length+' escuelas');
+ if(!units.length || !diagno.length){$('insightHeatmap').innerHTML='<div class="insight-empty">No hay diagnósticos para esta selección.</div>';return;}
+ const head='<div class="insight-matrix-head"><span>Escuela</span>'+motives.map(m=>'<span title="'+esc(m)+'">'+esc(insightShort[m]||m)+'</span>').join('')+'</div>';
+ const rows=units.map(u=>{
+   const inUnit=diagno.filter(s=>s.unit===u);const d=inUnit.length;
+   return '<div class="insight-matrix-data"><span class="insight-matrix-name" title="'+esc(u)+'">'+esc(u)+'</span>'+motives.map(m=>{
+     const n=inUnit.filter(s=>diagnosed(s).motive===m).length;
+     const value=d?100*n/d:0;
+     // Fondo institucional: claro para valores pequeños, rojo más intenso para frecuencia alta.
+     const alpha=n?(0.10+0.83*Math.min(1,value/55)):0;
+     const bg=n?'rgba(255,14,73,'+alpha.toFixed(3)+')':'#fafafa';
+     const ink=alpha>.55?'#fff':'#434343';
+     const current=state.unit===u&&state.motive===m;
+     return '<button type="button" class="insight-matrix-cell '+(!n?'is-empty ':'')+(current?'is-selected':'')+'" style="background:'+bg+';color:'+ink+'" data-insight-unit="'+esc(u)+'" data-insight-motive="'+esc(m)+'" title="'+esc(u)+' · '+esc(m)+': '+n+' de '+d+' estudiantes diagnosticados ('+fmtPercent(value)+')" aria-label="'+esc(u)+'; '+esc(m)+'; '+fmtPercent(value)+'" '+(!n?'disabled':'')+'>'+fmtPercent(value)+'</button>';
+   }).join('')+'</div>';
+ }).join('');
+ $('insightHeatmap').innerHTML=head+rows;
+}
+function renderInsightPairs(rs){
+ const diag=rs.filter(s=>diagnosed(s).motive!=='Sin diagnóstico');
+ const pairs=[];
+ for(const m of MOTIVES){
+   const relevant=diag.filter(s=>diagnosed(s).motive===m);
+   if(!relevant.length)continue;
+   for(const n of NEEDS.filter(x=>x!=='Por ahora no necesito apoyo')){
+     const count=relevant.filter(s=>diagnosed(s).needs.includes(n)).length;
+     if(count)pairs.push({m,n,count,base:relevant.length,pct:100*count/relevant.length});
+   }
+ }
+ pairs.sort((a,b)=>b.count-a.count||b.pct-a.pct||a.m.localeCompare(b.m,'es'));
+ const top=pairs.slice(0,7);
+ setText('insightPairTotal',top.length+' relaciones');
+ if(!top.length){$('insightPairs').innerHTML='<div class="insight-empty">No hay relaciones de diagnóstico y apoyo para esta selección.</div>';return;}
+ $('insightPairs').innerHTML=top.map(p=>'<button type="button" class="insight-pair '+(state.motive===p.m&&state.need===p.n?'is-selected':'')+'" data-pair-motive="'+esc(p.m)+'" data-pair-need="'+esc(p.n)+'" title="'+esc(p.m)+' → '+esc(p.n)+': '+p.count+' de '+p.base+' estudiantes ('+fmtPercent(p.pct)+')"><span class="insight-pair-name"><strong>'+esc(p.m)+'</strong><span>→ '+esc(p.n)+'</span></span><span class="insight-pair-value"><span class="insight-pair-track"><span class="insight-pair-fill" style="width:'+p.pct.toFixed(1)+'%"></span></span><span class="insight-pair-num">'+fmtPercent(p.pct)+'</span></span></button>').join('');
+}
+let opsDelaySelected='';
+function firstAttempt(s){return s.calls.length?[...s.calls].map(c=>c.at).sort()[0]:null;}
+function daysSinceAlert(s){const first=firstAttempt(s);if(!first||!s.alertAt)return null;return Math.max(0,Math.round((Date.parse(first+'T12:00:00Z')-Date.parse(s.alertAt+'T12:00:00Z'))/86400000));}
+function delayBand(s){const d=daysSinceAlert(s);return d===null?'':d===0?'same':d<=2?'two':d<=5?'five':'later';}
+function renderOpsDelay(rs){
+ const attempted=rs.filter(s=>firstAttempt(s));
+ const labels=[['same','Mismo día'],['two','1–2 días'],['five','3–5 días'],['later','Más de 5 días']];
+ setText('opsDelayTotal',attempted.length+' llamados');
+ $('opsDelayBars').innerHTML=attempted.length?labels.map(([key,label])=>{
+   const n=attempted.filter(s=>delayBand(s)===key).length;
+   const share=100*n/attempted.length;
+   return '<button type="button" class="ops-delay-item '+(opsDelaySelected===key?'is-selected':'')+'" data-delay="'+key+'" title="'+label+': '+n+' estudiantes ('+fmtPercent(share)+')" aria-label="'+label+': '+n+' estudiantes, '+fmtPercent(share)+'"><span class="ops-delay-title">'+label+'</span><span class="ops-delay-track"><span class="ops-delay-fill" style="width:'+share.toFixed(1)+'%"></span></span><span class="ops-delay-num">'+fmtPercent(share)+'</span></button>';
+ }).join(''):'<div class="insight-empty">No hay llamadas registradas en esta selección.</div>';
+ const early=attempted.filter(s=>s.form&&s.form.at<firstAttempt(s)).length;
+ $('opsEarlyForms').innerHTML='<b>'+early+'</b> estudiantes respondieron el Forms antes de su primera llamada (entre los llamados).';
+}
+
+
+/* V39 — dos análisis complementarios con estudiantes únicos (datos simulados). */
+let analyticDelaySelected='';
+function renderAnalyticDelay(rs){
+ const called=rs.filter(s=>firstAttempt(s));
+ const labels=[['same','Mismo día'],['two','1–2 días'],['five','3–5 días'],['later','Más de 5 días']];
+ setText('analyticDelayTotal',called.length+' llamados');
+ $('analyticDelayBars').innerHTML=called.length?labels.map(([key,label])=>{
+   const count=called.filter(s=>delayBand(s)===key).length;
+   const pct=100*count/called.length;
+   return '<button type="button" class="analytics-delay-row '+(analyticDelaySelected===key?'is-selected':'')+'" data-analytic-delay="'+key+'" title="'+label+': '+count+' estudiantes ('+fmtPercent(pct)+')" aria-label="'+label+': '+count+' estudiantes, '+fmtPercent(pct)+'"><span class="analytics-delay-top"><span>'+label+'</span><strong>'+fmtPercent(pct)+'</strong></span><span class="analytics-delay-track"><span class="analytics-delay-fill" style="width:'+pct.toFixed(1)+'%"></span></span></button>';
+ }).join(''):'<div class="insight-empty">No hay llamadas en esta selección.</div>';
+}
+function renderAnalyticsSchools(rs){
+ const units=[...new Set(rs.map(s=>s.unit))].sort((a,b)=>a.localeCompare(b,'es'));
+ setText('analyticsSchoolCount',units.length+' escuelas');
+ $('analyticsSchoolBars').innerHTML=units.length?units.map(u=>{
+  const r=rs.filter(s=>s.unit===u),n=r.length;
+  const called=r.filter(s=>s.calls.length),spoken=called.filter(s=>contacted(s));
+  const coverage=n?100*called.length/n:0;
+  const effectiveness=called.length?100*spoken.length/called.length:0;
+  return '<button type="button" class="school-cover-row '+(state.unit===u?'is-selected':'')+'" data-analytics-school="'+esc(u)+'" title="'+esc(u)+': '+called.length+' de '+n+' estudiantes llamados ('+fmtPercent(coverage)+'); '+spoken.length+' de '+called.length+' contactados ('+fmtPercent(effectiveness)+')" aria-label="'+esc(u)+', cobertura '+fmtPercent(coverage)+', efectividad '+fmtPercent(effectiveness)+'"><span class="school-cover-top"><span class="school-cover-name">'+esc(u)+'</span><span class="school-cover-n">'+n+' alertados</span></span><span class="school-cover-lines"><span class="school-cover-line"><span class="school-cover-track"><span class="school-cover-fill called" style="width:'+coverage.toFixed(1)+'%"></span></span><span class="school-cover-pct">'+fmtPercent(coverage)+'</span></span><span class="school-cover-line"><span class="school-cover-track"><span class="school-cover-fill contact" style="width:'+effectiveness.toFixed(1)+'%"></span></span><span class="school-cover-pct">'+fmtPercent(effectiveness)+'</span></span></span></button>';
+ }).join(''):'<div class="insight-empty">No hay estudiantes para esta selección.</div>';
+}
+
+function render(){const rs=filtered();paintKpis(rs);renderDonut(rs);renderBars('motiveBars',rs,'motive');renderBars('needBars',rs,'need');drawTrend(rs);renderCareerRanking(rs);courseCareerTables(rs);unitTable(rs);diagTable(rs);opsTable(rs);}
+function updateFilter(id,k){$(id).addEventListener(id==='fSearch'?'input':'change',e=>{state[k]=e.target.value;if(k==='unit'){refreshCareers();$('fCareer').value='';state.career='';}render();});}
+function switchTab(tab){state.tab=tab;for(const t of ['analisis','operativa'])$('pane-'+t).hidden=t!==tab;window.scrollTo({top:0,behavior:'smooth'});}
+// Modal helpers: demo only; no real data transfers or saved records.
+let selectedId='';let activeMode='';
+function openModal(title,subtitle,html,buttons){setText('modalTitle',title);setText('modalSubtitle',subtitle);$('modalBody').innerHTML=html;$('modalFoot').innerHTML=buttons;$('overlay').classList.add('open');$('overlay').setAttribute('aria-hidden','false');$('closeModal').focus();}
+function closeModal(){$('overlay').classList.remove('open');$('overlay').setAttribute('aria-hidden','true');}
+function studentById(id){return students.find(s=>s.id===id)}
+function infoCell(label,value){return '<div class="detail-field"><div class="lbl">'+esc(label)+'</div><div class="val">'+esc(value||'—')+'</div></div>'}
+function showProfile(id){const s=studentById(id);if(!s)return;selectedId=id;activeMode='profile';const dx=diagnosed(s);const f=s.form;let html='<div class="detail-grid">'+infoCell('Código',s.id)+infoCell('Unidad',formatSchool(s.unit))+infoCell('Carrera',s.career)+infoCell('Teléfono ficticio',s.phone)+(state.tab==='operativa'?infoCell('Correo electrónico (demo)',s.mail):'')+infoCell('Estado',labelState(s))+'</div><div class="section-title">Formulario del estudiante</div>'+(f?'<div class="detail-grid">'+infoCell('Fecha de respuesta',f.at)+infoCell('Motivo declarado',f.motive)+infoCell('Necesidad de apoyo',f.needs.join(', '))+infoCell('Especificar: ¿Qué apoyo adicional necesitas?',f.supportDetail)+infoCell('¿Qué tendría que resolverse para que puedas asistir a tu próxima clase?',f.returnCondition)+infoCell('¿Consideras que podrás asistir a tu próxima clase?',f.attend)+infoCell('¿Te gustaría que un integrante de SISE se comunique contigo para brindarte orientación?',f.wantContact)+infoCell('¿En qué horario prefieres que nos comuniquemos contigo?',f.hour)+'</div>':'<div class="no-data">El estudiante no registró una respuesta voluntaria.</div>')+'<div class="section-title">Diagnóstico consolidado</div><div class="detail-grid">'+infoCell('Motivo',dx.motive)+infoCell('Necesidad',dx.needs.join(', ')||'Sin información')+infoCell('Especificación del apoyo',dx.supportDetail)+infoCell('Fuente del último diagnóstico',dx.source)+infoCell('Intentos telefónicos',s.calls.length)+'</div><div class="section-title">Historial de gestiones</div><div class="mini-timeline">'+(s.calls.length?s.calls.map((c,i)=>'<div class="timeline-entry"><strong>Gestión '+(i+1)+' · '+esc(c.at)+' · '+esc(c.outcome)+'</strong>'+(c.guidance?'<div>'+esc(c.guidance)+'</div>':'')+(c.supportDetail?'<div class="small-muted">Especificar el apoyo que necesita el estudiante: '+esc(c.supportDetail)+'</div>':'')+(c.notes?'<div class="small-muted">'+esc(c.notes)+'</div>':'')+'</div>').join(''):'<div class="no-data">Todavía no registra llamadas.</div>')+'</div>';openModal(s.name,'Ficha de diagnóstico y gestiones · Datos simulados',html,'<button type="button" class="button-outline" data-close="1">Cerrar</button>'+(state.tab==='operativa'?'<button type="button" class="button-red" data-open-register="'+esc(s.id)+'">Registrar gestión en Forms</button>':''));}
+/* V51 — Un único formulario oficial: registro de llamadas en Microsoft Forms.
+   Parámetros identificados desde el vínculo de ejemplo prellenado:
+   r5f6... (valor de prueba numérico) = ID del estudiante,
+   r394... (valor de prueba alfabético) = Nombre completo del estudiante.
+   Los valores de prueba se sustituyen por los del estudiante seleccionado.
+   Se abre en otra pestaña, sin guardar respuestas en este HTML.
+*/
+const RETENTION_FORMS_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EM3epWWRNkamTHlYAEIV-kAbaOXf6LhBn1PtFW1KQJVUNUxSVVNJRkdaVVIzT1Q2VEZHNUNITDRLVy4u';
+const RETENTION_FORMS_FIELD_STUDENT_ID = 'r5f6dd072db0b4bedb977bb9f307567f3';
+const RETENTION_FORMS_FIELD_STUDENT_NAME = 'r394c2d75d77841958516206548839fb3';
+function buildRetentionFormsUrl(s){
+ // Microsoft Forms interpreta literalmente '+' en respuestas prellenadas:
+ // encodeURIComponent usa %20 para los espacios, y conserva correctamente las tildes.
+ return RETENTION_FORMS_URL
+  + '&' + encodeURIComponent(RETENTION_FORMS_FIELD_STUDENT_ID) + '=' + encodeURIComponent(s.id)
+  + '&' + encodeURIComponent(RETENTION_FORMS_FIELD_STUDENT_NAME) + '=' + encodeURIComponent(s.name);
+}
+function showRegister(id){
+ if(!opsAuthorized)return;
+ const s=studentById(id);if(!s)return;
+ selectedId=id;
+ window.open(buildRetentionFormsUrl(s),'_blank','noopener,noreferrer');
+}
+async function copyRetentionContact(btn){
+ if(!opsAuthorized)return;
+ const s=studentById(btn.dataset.copyStudent);if(!s)return;
+ const value=btn.dataset.copyKind==='phone'?s.phone:s.mail;
+ let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch(e){}
+ if(!ok){
+  const temp=document.createElement('textarea');temp.value=value;temp.setAttribute('readonly','');temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+  try{ok=document.execCommand('copy');}catch(e){}temp.remove();
+ }
+ btn.dataset.copyState=ok?'Copiado':'No se pudo copiar';
+ btn.title=ok?'Copiado':'No se pudo copiar; selecciona el texto manualmente';
+ setTimeout(()=>{delete btn.dataset.copyState;btn.title=btn.dataset.copyKind==='phone'?'Clic para copiar el teléfono':'Clic para copiar el correo electrónico';},1600);
+}
+function exportCsv(){
+ if(!opsAuthorized)return;
+ const rs=opsFiltered();
+ const rows=[['Código','Estudiante','Teléfono','Correo electrónico','Escuela','Carrera','Campaña','Respondió Forms alerta','Motivo','Necesidades','Estado','Intentos','Última llamada'],...rs.map(s=>[s.id,s.name,s.phone,s.mail,formatSchool(s.unit),s.career,s.campaign,s.form?'Sí':'No',diagnosed(s).motive,diagnosed(s).needs.join('; '),labelState(s),s.calls.length,lastCall(s)?.at||''])];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+rows.map(row=>row.map(q).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SISE_retencion_demo_filtrado.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+for(const [id,key] of [['fUnit','unit'],['fCareer','career'],['fCampus','campus'],['fShift','shift'],['fCampaign','campaign'],['fSearch','query'],['fState','opState']])updateFilter(id,key);
+$('clearFilters').addEventListener('click',()=>{for(const key of ['unit','career','campus','shift','campaign','query','channel','motive','need','opState'])state[key]='';for(const id of ['fUnit','fCareer','fCampus','fShift','fCampaign','fSearch','fState'])$(id).value='';render();});
+$('channelLegend').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(!b)return;state.channel=state.channel===b.dataset.group?'':b.dataset.group;render();});
+
+$('channelRing').addEventListener('click',e=>{const segment=e.target.closest('[data-group]');if(!segment)return;state.channel=state.channel===segment.dataset.group?'':segment.dataset.group;render();});
+$('channelRing').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const segment=e.target.closest('[data-group]');if(!segment)return;e.preventDefault();state.channel=state.channel===segment.dataset.group?'':segment.dataset.group;render();});
+$('motiveBars').addEventListener('click',e=>{const b=e.target.closest('[data-motive]');if(!b)return;state.motive=state.motive===b.dataset.motive?'':b.dataset.motive;render();});
+$('needBars').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;state.need=state.need===b.dataset.need?'':b.dataset.need;render();});
+// V48 — selección de escuela desde la tasa de respuesta (afecta los filtros generales).
+$('careerRankingBars').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ranking-unit]');if(!b)return;
+ const unit=b.getAttribute('data-ranking-unit');
+ state.unit=state.unit===unit?'':unit;
+ $('fUnit').value=state.unit;
+ refreshCareers();
+ $('fCareer').value=state.career;
+ render();
+});
+document.body.addEventListener('click',e=>{const copy=e.target.closest('[data-copy-student]');if(copy){copyRetentionContact(copy);return;}const p=e.target.closest('[data-profile]'),r=e.target.closest('[data-register]'),o=e.target.closest('[data-open-register]');if(p)showProfile(p.dataset.profile);if(r)showRegister(r.dataset.register);if(o)showRegister(o.dataset.openRegister);if(e.target.closest('[data-close]'))closeModal();});
+$('closeModal').addEventListener('click',closeModal);
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+$('exportCsv').addEventListener('click',exportCsv);
+
+
+/* Contraseña de uso demostrativo: ver nota de seguridad en pantalla de acceso. */
+let opsAuthorized=false;
+const opsDemoFingerprint=2071821313; // comprobación de maqueta, NO seguridad real
+function opsPasswordFingerprint(str){let h=2166136261;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),16777619)>>>0;}return h>>>0;}
+function opsGateOpen(){
+ $('opsAccessError').textContent='';$('opsAccessPass').value='';
+ $('opsAccessOverlay').hidden=false;requestAnimationFrame(()=>$('opsAccessPass').focus());
+}
+function opsGateClose(){$('opsAccessOverlay').hidden=true;$('opsAccessPass').value='';$('opsAccessError').textContent='';}
+function openFromHome(target){
+  if(!['analisis','operativa'].includes(target))return;
+  if(target==='operativa'&&!opsAuthorized){opsGateOpen();return;}
+  $('homeScreen').hidden=true;
+  $('dashboardArea').hidden=false;
+  document.body.classList.remove('is-home');
+  switchTab(target);
+  render();
+}
+function returnHome(){
+  closeModal();opsClose();opsGateClose();opsAuthorized=false;
+  $('opsRows').innerHTML='';opsFilters.clear();opsSort={key:'',dir:'asc'};opsSource=[];
+  for(const id of ['opPending','opMissed','opReached','opAttempts'])setText(id,'0');
+  $('dashboardArea').hidden=true;
+  $('homeScreen').hidden=false;
+  document.body.classList.add('is-home');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('[data-home-target]').forEach(button=>button.addEventListener('click',()=>openFromHome(button.dataset.homeTarget)));
+$('backHome').addEventListener('click',returnHome);
+
+
+// V37 — métricas complementarias visibles junto al embudo, sin carrusel.
+
+initOptions();render();
+
+
+
+/* V47: controles delegados; nunca modifican los filtros de gráficos ni de la vista operativa. */
+$('studentDetailsTable').querySelector('thead').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-detail-filter]');if(btn)detailOpen(btn);
+});
+$('detailMenuSearch').addEventListener('input',e=>{detailSearchText=e.target.value;detailChoices();});
+$('detailMenuValues').addEventListener('change',e=>{
+ const box=e.target.closest('[data-choice-index]');if(!box)return;
+ const value=detailOptions[Number(box.dataset.choiceIndex)];
+ if(box.checked)detailDraft.add(value);else detailDraft.delete(value);
+ detailChoices();
+});
+$('detailMenuAll').addEventListener('change',e=>{
+ const shown=detailOptions.filter(v=>norm(v).includes(norm(detailSearchText)));
+ shown.forEach(v=>e.target.checked?detailDraft.add(v):detailDraft.delete(v));detailChoices();
+});
+$('detailMenuApply').addEventListener('click',detailApply);
+$('detailMenuClear').addEventListener('click',()=>{
+ if(detailOpenField)detailFilters.delete(detailOpenField);
+ detailClose();diagTable(detailSource);
+});
+$('detailClearAll').addEventListener('click',detailReset);
+document.querySelectorAll('[data-detail-sort]').forEach(btn=>btn.addEventListener('click',()=>{
+ if(detailOpenField){detailSort={key:detailOpenField,dir:btn.dataset.detailSort};detailClose();diagTable(detailSource);}
+}));
+document.addEventListener('pointerdown',e=>{
+ if(detailOpenField&&!$('detailFilterPopover').contains(e.target)&&!e.target.closest('[data-detail-filter]'))detailClose();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&detailOpenField){detailClose();}});
+/* V49: interacciones del filtro Excel de Retención (independiente de análisis). */
+$('opsStudentTable').querySelector('thead').addEventListener('click',e=>{const btn=e.target.closest('[data-ops-filter]');if(btn)opsOpen(btn);});
+$('opsMenuSearch').addEventListener('input',e=>{
+ const prior=opsSearch;opsSearch=e.target.value;
+ // En una columna sin filtro, buscar un término deja preseleccionadas solo las coincidencias.
+ if(!prior.trim() && opsSearch.trim() && !opsFilters.has(opsOpenField))opsDraft=new Set(opsOptions.filter(v=>norm(v).includes(norm(opsSearch))));
+ opsChoices();
+});
+$('opsMenuValues').addEventListener('change',e=>{const check=e.target.closest('[data-ops-index]');if(!check)return;const value=opsOptions[Number(check.dataset.opsIndex)];if(check.checked)opsDraft.add(value);else opsDraft.delete(value);opsChoices();});
+$('opsMenuAll').addEventListener('change',e=>{opsOptions.filter(v=>norm(v).includes(norm(opsSearch))).forEach(v=>e.target.checked?opsDraft.add(v):opsDraft.delete(v));opsChoices();});
+$('opsMenuApply').addEventListener('click',opsApply);
+$('opsMenuClear').addEventListener('click',()=>{if(opsOpenField)opsFilters.delete(opsOpenField);opsClose();opsDraw();});
+$('opsClearAll').addEventListener('click',opsReset);
+document.querySelectorAll('[data-ops-sort]').forEach(btn=>btn.addEventListener('click',()=>{if(opsOpenField){opsSort={key:opsOpenField,dir:btn.dataset.opsSort};opsClose();opsDraw();}}));
+document.addEventListener('pointerdown',e=>{if(opsOpenField&&!$('opsFilterPopover').contains(e.target)&&!e.target.closest('[data-ops-filter]'))opsClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(opsOpenField)opsClose();else if(!$('opsAccessOverlay').hidden)opsGateClose();}});
+window.addEventListener('resize',opsPosition);
+document.addEventListener('scroll',e=>{if(opsOpenField&&!(e.target instanceof Element&&e.target.closest('#opsFilterPopover')))opsPosition();},true);
+$('opsAccessClose').addEventListener('click',opsGateClose);
+$('opsAccessOverlay').addEventListener('click',e=>{if(e.target===$('opsAccessOverlay'))opsGateClose();});
+$('opsAccessForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(opsPasswordFingerprint($('opsAccessPass').value)===opsDemoFingerprint){opsAuthorized=true;opsGateClose();openFromHome('operativa');}
+ else{$('opsAccessError').textContent='Contraseña incorrecta. Inténtalo nuevamente.';$('opsAccessPass').value='';$('opsAccessPass').focus();}
+});
+window.addEventListener('resize',detailPosition);
+document.addEventListener('scroll',e=>{
+ if(detailOpenField && !(e.target instanceof Element && e.target.closest('.detail-filter-popover')))detailPosition();
+},true);
+</script>
+<script>
+/* Ayuda contextual — accesible con cursor, teclado y toque. */
+(function(){
+  var area=document.getElementById('kpiHelp');
+  var button=document.getElementById('kpiInfoButton');
+  if(!area||!button)return;
+  function closeHelp(){area.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.blur();}
+  button.addEventListener('click',function(event){event.stopPropagation();var opened=!area.classList.contains('is-open');area.classList.toggle('is-open',opened);button.setAttribute('aria-expanded',String(opened));if(!opened)button.blur();});
+  document.addEventListener('click',function(event){if(!area.contains(event.target))closeHelp();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeHelp();});
+})();
+
+// Informativos de gráficos: hover despliega horizontalmente; clic fija o cierra.
+document.querySelectorAll('.chart-info-trigger').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+   const row=btn.closest('.chart-info-row');
+   const opened=row.classList.toggle('is-open');
+   btn.setAttribute('aria-expanded',String(opened));
+ });
+});
+document.addEventListener('click',event=>{
+ if(event.target.closest('.chart-info-row'))return;
+ document.querySelectorAll('.chart-info-row.is-open').forEach(row=>{
+   row.classList.remove('is-open');row.querySelector('.chart-info-trigger').setAttribute('aria-expanded','false');
+ });
+});
+</script>
+</body>
+</html>
